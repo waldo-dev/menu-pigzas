@@ -87,7 +87,7 @@ export function Header() {
       </div>
 
       {/* Menú móvil */}
-      <div className={clsx("overflow-hidden border-t border-line bg-cream transition-[max-height] duration-300 lg:hidden", open ? "max-h-96" : "max-h-0 border-transparent")}>
+      <div inert={!open} className={clsx("overflow-hidden border-t border-line bg-cream transition-[max-height] duration-300 lg:hidden", open ? "max-h-96" : "max-h-0 border-transparent")}>
         <nav className="mx-auto flex max-w-6xl flex-col px-4 py-2" aria-label="Móvil">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-line py-3.5 text-lg font-bold last:border-0">

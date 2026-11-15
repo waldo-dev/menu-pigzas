@@ -1,16 +1,13 @@
 import Image from "next/image";
 import { site } from "@/config/site";
-import { INSTAGRAM_POSTS, NOS_HAS_VISTO_EN } from "@/data/presencia";
+import { INSTAGRAM_POSTS } from "@/data/presencia";
 import { InstagramIcon, TikTokIcon } from "@/components/ui/BrandIcons";
-
-const fmt = (n: number) => n.toLocaleString("es-CL");
 
 export function Community() {
   const stats = [
-    { n: `+${fmt(site.instagram.seguidores)}`, label: "seguidores en Instagram" },
-    { n: fmt(site.instagram.publicaciones), label: "publicaciones de Pigzas" },
-    { n: fmt(site.tiktok.meGusta), label: "me gusta en TikTok" },
-    { n: `${NOS_HAS_VISTO_EN.length}+`, label: "ferias y eventos en 2026" },
+    { n: "+5", label: "años de trayectoria" },
+    { n: "+200", label: "eventos en los que hemos participado" },
+    { n: "+1.000", label: "pigzas vendidas" },
   ];
 
   return (
@@ -18,10 +15,14 @@ export function Community() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-bold tracking-widest text-brand uppercase">La comunidad Pigzas</p>
+            <p className="font-bold tracking-widest text-brand uppercase">Nuestra trayectoria</p>
             <h2 id="comunidad-title" className="mt-2 max-w-xl text-4xl font-extrabold sm:text-5xl">
-              Así se vive Pigzas en Puente Alto 💜
+              Más de 5 años compartiendo Pigzas 💜
             </h2>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              Hemos sido parte de más de 200 eventos y vendido más de 1.000 pigzas.
+              Gracias por hacernos parte de sus celebraciones.
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a
@@ -43,7 +44,7 @@ export function Community() {
           </div>
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
           {stats.map((s) => (
             <div key={s.label} className="rounded-3xl bg-white p-5 text-center shadow-card">
               <dt className="sr-only">{s.label}</dt>

@@ -48,7 +48,7 @@ export function CartDrawer() {
     setSent(true);
   };
 
-  const field = "mt-1.5 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 outline-none transition focus:border-pig";
+  const field = "mt-1.5 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base outline-none transition focus:border-pig";
 
   return (
     <Sheet open={cartOpen} onClose={() => { setCartOpen(false); setSent(false); }} label="Tu pedido" variant="side">
@@ -169,7 +169,7 @@ export function CartDrawer() {
             </div>
           </div>
 
-          <div className="border-t border-line bg-white px-6 pt-4 pb-5">
+          <div className="border-t border-line bg-white px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
             <div className="space-y-1 text-sm">
               <p className="flex justify-between"><span>Subtotal</span><span>{clp(subtotal)}</span></p>
               {isDel && <p className="flex justify-between"><span>Despacho</span><span>{del.label}</span></p>}
@@ -178,8 +178,8 @@ export function CartDrawer() {
                 <span>{clp(subtotal + del.costo)}{del.pendiente && <small className="ml-1 font-sans text-xs text-muted">+ despacho</small>}</span>
               </p>
             </div>
-            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa py-4 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition active:translate-y-1 active:shadow-none">
-              <WhatsAppIcon className="size-6" /> Enviar pedido por WhatsApp
+            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa px-3 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition active:translate-y-1 active:shadow-none">
+              <WhatsAppIcon className="size-6 shrink-0" /> Enviar pedido por WhatsApp
             </button>
             <p className={clsx("mt-2 text-center text-xs", sent ? "font-bold text-wa-dark" : "text-muted")}>
               {sent ? "¡Listo! Revisa WhatsApp y presiona enviar 🐷" : "Te confirmamos el pedido y el tiempo de entrega por WhatsApp."}

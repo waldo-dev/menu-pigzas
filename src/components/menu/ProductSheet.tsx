@@ -150,8 +150,8 @@ function ProductForm({ product: p }: { product: Product }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-line bg-white p-4 sm:px-6">
-        <div className="flex items-center gap-1 rounded-full bg-cream p-1">
+      <div className="flex items-center gap-3 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+        <div className="flex shrink-0 items-center gap-1 rounded-full bg-cream p-1">
           <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Menos">
             <Minus className="size-4" />
           </button>
@@ -163,7 +163,7 @@ function ProductForm({ product: p }: { product: Product }) {
         <button
           onClick={submit}
           disabled={needsIngr}
-          className="flex flex-1 items-center justify-between gap-2 rounded-full bg-brand px-6 py-3.5 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl bg-brand px-3 py-3 text-base sm:flex-row sm:justify-between sm:gap-2 sm:rounded-full sm:px-6 sm:py-3.5 sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
         >
           {needsIngr ? (
             <span className="w-full text-center text-base">{nPizzas > 1 ? `Faltan ingredientes en ${faltan} pizza${faltan > 1 ? "s" : ""}` : "Elige tus ingredientes"}</span>
