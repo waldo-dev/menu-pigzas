@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { productosDisponibles } from "@/data/menu";
 import { clp } from "@/lib/format";
 import type { Product } from "@/types/menu";
+import { PromoArt } from "@/components/ui/PromoArt";
 import { useStore } from "@/components/store/StoreProvider";
 
 const minPrice = (p: Product) => Math.min(...p.tamanos.map((t) => t.precio));
@@ -22,7 +23,7 @@ export function Promos() {
         <h2 id="promos-title" className="mt-2 text-4xl font-extrabold text-white sm:text-5xl">
           Más Pigza, menos luca 🔥
         </h2>
-        <p className="mt-2 text-cream/70">Precios de nuestros afiches oficiales. Todas las Pigzas llevan 2 ingredientes a elección.</p>
+        <p className="mt-2 text-cream/70">Precios oficiales de Pigzas. Todas las Pigzas llevan 2 ingredientes a elección.</p>
 
         {/* Promo destacada */}
         <button
@@ -46,14 +47,20 @@ export function Promos() {
             </span>
           </div>
           <div className="relative min-h-72 md:min-h-full">
-            <Image
-              src={top.afiche ?? top.imagen}
-              alt={`Afiche ${top.nombre}`}
-              fill
-              sizes="(min-width: 768px) 420px, 100vw"
-              className="object-cover object-[50%_35%] transition duration-700 group-hover:scale-105"
-            />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent md:via-transparent" />
+            {top.tieneFoto ? (
+              <>
+                <Image
+                  src={top.imagen}
+                  alt={top.nombre}
+                  fill
+                  sizes="(min-width: 768px) 420px, 100vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent md:via-transparent" />
+              </>
+            ) : (
+              <PromoArt product={top} size="lg" className="absolute inset-0" />
+            )}
           </div>
         </button>
 
@@ -77,8 +84,12 @@ function PromoCard({ product: p, onOpen }: { product: Product; onOpen: () => voi
       onClick={onOpen}
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-black text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-brand"
     >
-      <div className="relative aspect-[31/40] overflow-hidden">
-        <Image src={p.afiche ?? p.imagen} alt={`Afiche ${p.nombre}`} fill sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 78vw" className="object-cover transition duration-500 group-hover:scale-105" />
+      <div className="relative aspect-[4/3] overflow-hidden">
+        {p.tieneFoto ? (
+          <Image src={p.imagen} alt={p.nombre} fill sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 78vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        ) : (
+          <PromoArt product={p} className="absolute inset-0 transition duration-500 group-hover:scale-105" />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-xl leading-tight font-extrabold text-white">{p.nombre}</h3>

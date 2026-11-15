@@ -50,6 +50,18 @@ tools/ilustraciones.py generador de ilustraciones
 
 Para pasar más adelante a un CMS o API, basta con que los datos cumplan los tipos de `src/types/menu.ts`.
 
+### Fotos de productos (Google Flow)
+
+Las fotos del menú se generan con **Google Flow** usando los prompts de [`docs/prompts-imagenes.md`](docs/prompts-imagenes.md)
+(todos con el mismo estilo: mesa, luz y ángulo). Para cargarlas:
+
+1. Guarda la imagen en `public/img/productos/` con el **id del producto** como nombre: `3x2-familiar.jpg`, `hero.jpg`, etc.
+2. `npm run dev` o `npm run build` la detectan solas (o `npm run fotos` para refrescar con el servidor corriendo).
+3. Se muestra en tarjetas, ficha y portada con la etiqueta *Imagen referencial*. Mientras una promo no tenga foto,
+   se ve un arte tipográfico con los colores de la marca.
+
+Para cambiar el estilo de todos los prompts: edita `scripts/prompts_imagenes.py` y corre `python scripts/prompts_imagenes.py`.
+
 ### Ilustraciones
 
 ```bash
@@ -61,7 +73,7 @@ usa `imagen: "/ilustraciones/<id>.svg"`. Si después hay foto real, se cambia `i
 
 ## Precios y datos
 
-- **Promos: precios REALES** tomados de los afiches oficiales de Pigzas (guardados en `public/img/promos/`):
+- **Promos: precios REALES** tomados de los afiches oficiales de Pigzas (guardados como referencia en `docs/referencias/afiches/`):
   2x1 Familiar ($16.990 lun–jue / $17.990 fin de semana), 3x2 Familiar ($23.990), 2x1 Personal ($9.000),
   Personal + acompañamiento ($7.490), Promo Fin de Semana ($13.490), La Promo Personal ($14.290 / $14.590),
   Momentos Únicos ($17.690) y Me comí una Salchipapa ($19.990).

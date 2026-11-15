@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, Bike, Camera } from "lucide-react";
 import { site } from "@/config/site";
 import { INSTAGRAM_POSTS } from "@/data/presencia";
+import { fotoHero } from "@/data/menu";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Burst } from "@/components/ui/Burst";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
@@ -92,7 +93,7 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/3.4] rotate-2 overflow-hidden rounded-[2rem] border-[6px] border-white shadow-pop">
             <Image
-              src="/img/instagram/DefYchLTlXF.jpg"
+              src={fotoHero ?? "/img/instagram/DefYchLTlXF.jpg"}
               alt="Pigza de pepperoni y pimentón horneada a la piedra por Pigzas"
               fill
               loading="eager"
@@ -100,9 +101,11 @@ export function Hero() {
               sizes="(min-width: 1024px) 520px, 90vw"
               className="object-cover"
             />
-            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">
-              <Camera className="size-3.5" /> Foto real de nuestra cocina
-            </span>
+            {!fotoHero && (
+              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+                <Camera className="size-3.5" /> Foto real de nuestra cocina
+              </span>
+            )}
           </div>
           <Image
             src="/logo.png"

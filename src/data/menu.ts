@@ -1,8 +1,10 @@
 import type { Category, Product } from "@/types/menu";
+import { FOTOS } from "./fotos.generated";
 
 /**
  * MENÚ DE PIGZAS
- * Fuente: afiches oficiales de Pigzas (reenviados por WhatsApp, 2026).
+ * Fuente: afiches oficiales de Pigzas (reenviados por WhatsApp, 2026; guardados en docs/referencias/afiches).
+ * Fotos: se ponen en public/img/productos/<id>.jpg (ver docs/prompts-imagenes.md) y se aplican solas.
  *  - Promos: precios REALES de los afiches.
  *  - Pizzas sueltas y acompañamientos: los afiches no traen precio → `precioReferencial: true`.
  * Tamaños: Personal y Familiar (no trabajan mediana). Toda Pigza lleva 2 ingredientes.
@@ -47,11 +49,11 @@ export const PRODUCTOS: Product[] = [
   // ---------- PROMOS (precios reales de los afiches) ----------
   {
     id: "2x1-familiar",
+    arte: { grande: "2x1", chico: "Familiar" },
     categoria: "promos",
     nombre: "2x1 Familiar",
     descripcion: "2 Pigzas familiares de 2 ingredientes cada una. ¡Disfruta en familia!",
-    imagen: "/img/promos/2x1-familiar-lunes-a-jueves.jpg",
-    afiche: "/img/promos/2x1-familiar-lunes-a-jueves.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     imagenDestacada: "/ilustraciones/promo-2x1-solo.svg",
     incluye: ["2 Pigzas familiares", "2 ingredientes cada una"],
     tamanos: [
@@ -63,11 +65,11 @@ export const PRODUCTOS: Product[] = [
   },
   {
     id: "3x2-familiar",
+    arte: { grande: "3x2", chico: "Familiar" },
     categoria: "promos",
     nombre: "3x2 Familiar",
     descripcion: "3 Pigzas familiares de 2 ingredientes cada una. Para el carrete o la junta.",
-    imagen: "/img/promos/3x2-familiar.jpg",
-    afiche: "/img/promos/3x2-familiar.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["3 Pigzas familiares", "2 ingredientes cada una"],
     tamanos: [{ nombre: "Promo", precio: 23990 }],
     armable: { max: 2, pizzas: 3 },
@@ -75,11 +77,11 @@ export const PRODUCTOS: Product[] = [
   },
   {
     id: "2x1-personal",
+    arte: { grande: "2x1", chico: "Personal" },
     categoria: "promos",
     nombre: "2x1 Personal",
     descripcion: "2 Pigzas personales de 2 ingredientes.",
-    imagen: "/img/promos/personal-2x1-y-opciones.jpg",
-    afiche: "/img/promos/personal-2x1-y-opciones.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["2 Pigzas personales", "2 ingredientes cada una"],
     tamanos: [{ nombre: "Promo", precio: 9000 }],
     armable: { max: 2, pizzas: 2 },
@@ -87,11 +89,11 @@ export const PRODUCTOS: Product[] = [
   },
   {
     id: "personal-elige-opcion",
+    arte: { grande: "1+1", chico: "Personal + extra" },
     categoria: "promos",
     nombre: "Personal + Acompañamiento",
     descripcion: "Pigza personal de 2 ingredientes + elige un acompañamiento.",
-    imagen: "/img/promos/personal-2x1-y-opciones.jpg",
-    afiche: "/img/promos/personal-2x1-y-opciones.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["1 Pigza personal de 2 ingredientes", "1 acompañamiento a elección"],
     tamanos: [
       { nombre: "+ 4 Nuggets", precio: 7490 },
@@ -104,55 +106,55 @@ export const PRODUCTOS: Product[] = [
   },
   {
     id: "promo-fin-de-semana",
+    arte: { grande: "Finde", chico: "2 personales + empanadas" },
     categoria: "promos",
     nombre: "Promo Fin de Semana",
     descripcion: "2 Pigzas personales de 2 ingredientes + 5 empanadas de queso + bebida lata.",
-    imagen: "/img/promos/fin-de-semana-empanadas.jpg",
-    afiche: "/img/promos/fin-de-semana-empanadas.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["2 Pigzas personales de 2 ingredientes", "5 empanadas de queso", "Bebida lata (según stock)"],
     tamanos: [{ nombre: "Promo", precio: 13490 }],
     armable: { max: 2, pizzas: 2 },
   },
   {
     id: "promo-personal-aros",
+    arte: { grande: "2+", chico: "Personales + aros" },
     categoria: "promos",
     nombre: "La Promo Personal · Aros",
     descripcion: "2 Pigzas personales + papa frita individual + 10 aritos de cebolla + bebida lata.",
-    imagen: "/img/promos/promo-personal-aros.jpg",
-    afiche: "/img/promos/promo-personal-aros.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["2 Pigzas personales de 2 ingredientes", "Papa frita individual", "10 aritos de cebolla", "Bebida lata (según stock)"],
     tamanos: [{ nombre: "Promo", precio: 14290 }],
     armable: { max: 2, pizzas: 2 },
   },
   {
     id: "promo-personal-nuggets",
+    arte: { grande: "2+", chico: "Personales + nuggets" },
     categoria: "promos",
     nombre: "La Promo Personal · Nuggets",
     descripcion: "2 Pigzas personales + papa frita individual + 10 nuggets de pollo + bebida lata.",
-    imagen: "/img/promos/promo-personal-nuggets.jpg",
-    afiche: "/img/promos/promo-personal-nuggets.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["2 Pigzas personales de 2 ingredientes", "Papa frita individual", "10 nuggets de pollo", "Bebida lata (según stock)"],
     tamanos: [{ nombre: "Promo", precio: 14590 }],
     armable: { max: 2, pizzas: 2 },
   },
   {
     id: "momentos-unicos",
+    arte: { grande: "+12", chico: "Familiar + nuggets" },
     categoria: "promos",
     nombre: "Momentos Únicos",
     descripcion: "Pigza familiar de 2 ingredientes + 12 nuggets + bebida.",
-    imagen: "/img/promos/momentos-unicos.jpg",
-    afiche: "/img/promos/momentos-unicos.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["1 Pigza familiar de 2 ingredientes", "12 nuggets", "Bebida (según stock)"],
     tamanos: [{ nombre: "Promo", precio: 17690 }],
     armable: DOS,
   },
   {
     id: "me-comi-una-salchipapa",
+    arte: { grande: "+1", chico: "Familiar + salchipapa" },
     categoria: "promos",
     nombre: "Me comí una Salchipapa",
     descripcion: "Pigza familiar de 2 ingredientes + salchipapa familiar + bebida.",
-    imagen: "/img/promos/me-comi-una-salchipapa.jpg",
-    afiche: "/img/promos/me-comi-una-salchipapa.jpg",
+    imagen: "/ilustraciones/promo-2x1.svg",
     incluye: ["1 Pigza familiar de 2 ingredientes", "Salchipapa familiar", "Bebida (según stock)"],
     tamanos: [{ nombre: "Promo", precio: 19990 }],
     armable: DOS,
@@ -203,6 +205,20 @@ export const PRODUCTOS: Product[] = [
   { id: "bebida-lata", categoria: "bebidas", nombre: "Bebida lata", descripcion: "Coca-Cola, Sprite, Fanta y más, según stock. Indica cuál en el comentario.", imagen: "/ilustraciones/bebida-lata.svg", tamanos: [{ nombre: "350 ml", precio: 1500 }], precioReferencial: true },
   { id: "bebida-15", categoria: "bebidas", nombre: "Bebida 1.5 L", descripcion: "Kem, Bilz, Pepsi y más, según stock. Indica cuál en el comentario.", imagen: "/img/agregados/bebidas.jpg", tamanos: [{ nombre: "1.5 L", precio: 2990 }], precioReferencial: true },
 ];
+
+/** Aplica las fotos de public/img/productos (generadas con Flow) sobre las imágenes de respaldo. */
+for (const p of PRODUCTOS) {
+  const foto = FOTOS[p.id];
+  if (foto) {
+    p.imagen = foto;
+    p.imagenDestacada = undefined;
+    p.fotoReal = false;
+    p.imagenReferencial = true;
+  }
+  p.tieneFoto = !!foto || !!p.fotoReal;
+}
+
+export const fotoHero = FOTOS["hero"];
 
 export const productosDisponibles = PRODUCTOS.filter((p) => p.disponible !== false);
 export const productoPorId = new Map(productosDisponibles.map((p) => [p.id, p]));

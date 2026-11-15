@@ -9,6 +9,7 @@ import { clp } from "@/lib/format";
 import type { Product } from "@/types/menu";
 import { useStore } from "@/components/store/StoreProvider";
 import { Sheet } from "@/components/ui/Sheet";
+import { PromoArt } from "@/components/ui/PromoArt";
 
 export function ProductSheet() {
   const { productId, closeProduct } = useStore();
@@ -50,15 +51,18 @@ function ProductForm({ product: p }: { product: Product }) {
   return (
     <>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        {p.afiche ? (
-          <div className="relative aspect-[4/5] max-h-[46dvh] w-full bg-black">
-            <Image src={p.afiche} alt={`Afiche ${p.nombre}`} fill sizes="520px" className="object-contain" />
-          </div>
-        ) : (
-          <div className="relative aspect-[16/10] bg-pig-soft">
+        <div className="relative aspect-[16/10] bg-pig-soft">
+          {p.categoria === "promos" && !p.tieneFoto ? (
+            <PromoArt product={p} size="lg" className="absolute inset-0" />
+          ) : (
             <Image src={p.imagen} alt={p.nombre} fill sizes="520px" className="object-cover" />
-          </div>
-        )}
+          )}
+          {p.imagenReferencial && (
+            <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur">
+              Imagen referencial
+            </span>
+          )}
+        </div>
         <div className="p-5 sm:p-6">
           {p.etiqueta && <span className="rounded-full bg-cheese px-2.5 py-1 text-xs font-extrabold">{p.etiqueta}</span>}
           <h2 className="mt-2 text-3xl font-extrabold">{p.nombre}</h2>

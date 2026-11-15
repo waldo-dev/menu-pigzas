@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "fotos": "node scripts/fotos.mjs",
+    "predev": "node scripts/fotos.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/fotos.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
