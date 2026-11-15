@@ -1,3 +1,30 @@
 // ⚠️ Archivo generado por scripts/fotos.mjs — no editar a mano.
 // Fotos disponibles en public/img/productos (id del producto → ruta).
-export const FOTOS: Record<string, string> = {};
+export const FOTOS: Record<string, string> = {
+  "2x1-familiar": "/img/productos/2x1-familiar.jpg",
+  "2x1-personal": "/img/productos/2x1-personal.jpg",
+  "3x2-familiar": "/img/productos/3x2-familiar.jpg",
+  "aritos-cebolla": "/img/productos/aritos-cebolla.jpg",
+  "arma-tu-pigza": "/img/productos/arma-tu-pigza.jpg",
+  "bebida-15": "/img/productos/bebida-15.jpg",
+  "bebida-lata": "/img/productos/bebida-lata.jpg",
+  "choclo-tomate": "/img/productos/choclo-tomate.jpg",
+  "choricillo-cebolla": "/img/productos/choricillo-cebolla.jpg",
+  "empanadas-queso": "/img/productos/empanadas-queso.jpg",
+  "hero": "/img/productos/hero.jpg",
+  "jamon-tomate": "/img/productos/jamon-tomate.jpg",
+  "jamon-vegano-cebolla": "/img/productos/jamon-vegano-cebolla.jpg",
+  "me-comi-una-salchipapa": "/img/productos/me-comi-una-salchipapa.jpg",
+  "momentos-unicos": "/img/productos/momentos-unicos.jpg",
+  "nuggets": "/img/productos/nuggets.jpg",
+  "papitas-fritas": "/img/productos/papitas-fritas.jpg",
+  "pepperoni-jalapeno": "/img/productos/pepperoni-jalapeno.jpg",
+  "personal-elige-opcion": "/img/productos/personal-elige-opcion.jpg",
+  "promo-fin-de-semana": "/img/productos/promo-fin-de-semana.jpg",
+  "promo-personal-aros": "/img/productos/promo-personal-aros.jpg",
+  "promo-personal-nuggets": "/img/productos/promo-personal-nuggets.jpg",
+  "salame-aceituna": "/img/productos/salame-aceituna.jpg",
+  "salchipapas": "/img/productos/salchipapas.jpg",
+  "salsas": "/img/productos/salsas.jpg",
+  "tutitos-krispi": "/img/productos/tutitos-krispi.jpg"
+};

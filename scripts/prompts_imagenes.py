@@ -45,6 +45,7 @@ def pz(a, b):
 
 FAM = "One large family-size round pizza (about 38 cm)"
 PER = "personal-size round pizza (about 22 cm)"
+PERS = "personal-size round pizzas (about 22 cm each)"
 CAN = "a cold generic red soda can with condensation and no label"
 BOTTLE = "a 1.5 liter plastic soda bottle with a plain unbranded label"
 
@@ -64,11 +65,11 @@ ITEMS = [
     ("Promos", [
         ("2x1-familiar", "2x1 Familiar", P(f"Two large family-size round pizzas side by side, each in its own open box: one with {pz('pepperoni', 'pimenton')}, the other with {pz('jamon', 'choclo')}.")),
         ("3x2-familiar", "3x2 Familiar", P(f"Three large family-size round pizzas in open boxes arranged in a fan: one with {pz('pepperoni', 'jalapeno')}, one with {pz('choricillo', 'cebolla_caramel')}, one with {pz('salame', 'aceitunas')}.")),
-        ("2x1-personal", "2x1 Personal", P(f"Two {PER}s side by side: one with {pz('pepperoni', 'pimenton')}, one with {pz('jamon', 'tomate')}.")),
+        ("2x1-personal", "2x1 Personal", P(f"Two {PERS} side by side: one with {pz('pepperoni', 'pimenton')}, one with {pz('jamon', 'tomate')}.")),
         ("personal-elige-opcion", "Personal + acompañamiento", P(f"One {PER} with {pz('pepperoni', 'aceitunas')}, next to 4 golden chicken nuggets and 4 crispy onion rings on checkered paper.")),
-        ("promo-fin-de-semana", "Promo Fin de Semana", P(f"Two {PER}s in open boxes, next to five golden fried Chilean cheese empanadas (small half-moon pastries) and {CAN}.")),
-        ("promo-personal-aros", "La Promo Personal · Aros", P(f"Two {PER}s in open boxes, a red paper tray of golden french fries, ten crispy breaded onion rings and {CAN}.")),
-        ("promo-personal-nuggets", "La Promo Personal · Nuggets", P(f"Two {PER}s in open boxes, a red paper tray of golden french fries, ten golden chicken nuggets and {CAN}.")),
+        ("promo-fin-de-semana", "Promo Fin de Semana", P(f"Two {PERS} in open boxes, next to five golden fried Chilean cheese empanadas (small half-moon pastries) and {CAN}.")),
+        ("promo-personal-aros", "La Promo Personal · Aros", P(f"Two {PERS} in open boxes, a red paper tray of golden french fries, ten crispy breaded onion rings and {CAN}.")),
+        ("promo-personal-nuggets", "La Promo Personal · Nuggets", P(f"Two {PERS} in open boxes, a red paper tray of golden french fries, ten golden chicken nuggets and {CAN}.")),
         ("momentos-unicos", "Momentos Únicos", P(f"{FAM} with {pz('choricillo', 'cebolla_caramel')}, next to twelve golden chicken nuggets and {BOTTLE}.")),
         ("me-comi-una-salchipapa", "Me comí una Salchipapa", P(f"{FAM} with {pz('salame', 'aceitunas')}, next to a large kraft paper tray of salchipapas (french fries topped with sliced grilled sausages, ketchup, mustard and mayonnaise) and {BOTTLE}.")),
     ]),
