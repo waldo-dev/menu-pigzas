@@ -22,8 +22,8 @@ export default function Home() {
       <main>
         <Hero />
         <Ticker />
-        <TrustBar />
         <Promos />
+        <TrustBar />
         <MenuSection />
         <HowToOrder />
         <Events />

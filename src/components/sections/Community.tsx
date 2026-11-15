@@ -18,7 +18,7 @@ export function Community() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-bold tracking-widest text-red uppercase">La comunidad Pigzas</p>
+            <p className="font-bold tracking-widest text-brand uppercase">La comunidad Pigzas</p>
             <h2 id="comunidad-title" className="mt-2 max-w-xl text-4xl font-extrabold sm:text-5xl">
               Así se vive Pigzas en Puente Alto 💜
             </h2>
@@ -48,7 +48,7 @@ export function Community() {
             <div key={s.label} className="rounded-3xl bg-white p-5 text-center shadow-card">
               <dt className="sr-only">{s.label}</dt>
               <dd>
-                <span className="block font-display text-4xl font-black text-red sm:text-5xl">{s.n}</span>
+                <span className="block font-display text-4xl font-black text-brand sm:text-5xl">{s.n}</span>
                 <span className="text-sm font-semibold text-muted">{s.label}</span>
               </dd>
             </div>

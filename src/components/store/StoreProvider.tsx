@@ -5,7 +5,7 @@ import { productoPorId } from "@/data/menu";
 import { lineTotal } from "@/lib/whatsapp";
 import type { CartItem } from "@/types/menu";
 
-const STORAGE_KEY = "pigzas_cart_v2"; // v2: tamaños Individual y Familiar
+const STORAGE_KEY = "pigzas_cart_v3"; // v3: menú con promos reales de los afiches
 
 type Action =
   | { type: "hydrate"; items: CartItem[] }

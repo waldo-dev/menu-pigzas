@@ -31,7 +31,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           {p.etiqueta && <span className="rounded-full bg-cheese px-2.5 py-1 text-xs font-extrabold text-ink shadow">{p.etiqueta}</span>}
         </div>
         {off > 0 && (
-          <span className="absolute top-2 right-2 rounded-full bg-red sm:top-3 sm:right-3 px-2.5 py-1 text-xs font-extrabold text-white shadow">-{off}%</span>
+          <span className="absolute top-2 right-2 rounded-full bg-brand sm:top-3 sm:right-3 px-2.5 py-1 text-xs font-extrabold text-white shadow">-{off}%</span>
         )}
         {p.fotoReal && (
           <span className="absolute bottom-2 left-2 hidden items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur sm:inline-flex">
@@ -45,7 +45,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         <div className="mt-2 flex items-end justify-between gap-2 sm:mt-4">
           <div className="leading-tight">
             {p.precioAntes && <s className="block text-sm text-muted">{clp(p.precioAntes)}</s>}
-            <span className="font-display text-xl font-extrabold text-red sm:text-2xl">
+            <span className="font-display text-xl font-extrabold text-brand sm:text-2xl">
               {p.tamanos.length > 1 && <small className="mr-1 font-sans text-xs font-semibold text-muted">desde</small>}
               {clp(min)}
             </span>
@@ -53,8 +53,8 @@ export function ProductCard({ product: p }: { product: Product }) {
           <span
             aria-hidden
             className={clsx(
-              "grid size-10 shrink-0 place-items-center sm:size-11 rounded-full bg-red text-white shadow-[0_4px_0_var(--color-red-dark)] transition",
-              "group-hover:rotate-90 group-hover:bg-red-dark",
+              "grid size-10 shrink-0 place-items-center sm:size-11 rounded-full bg-brand text-white shadow-[0_4px_0_var(--color-brand-dark)] transition",
+              "group-hover:rotate-90 group-hover:bg-brand-dark",
             )}
           >
             <Plus className="size-6" strokeWidth={3} />

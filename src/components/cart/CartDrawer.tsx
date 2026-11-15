@@ -62,7 +62,7 @@ export function CartDrawer() {
           <Image src="/logo.png" alt="" width={160} height={133} className="w-36 animate-float" />
           <p className="text-lg font-bold">¡El cerdito tiene hambre!</p>
           <p className="text-muted">Agrega tus Pigzas favoritas y envíanos el pedido por WhatsApp.</p>
-          <a href="#menu" onClick={() => setCartOpen(false)} className="rounded-full bg-red px-6 py-3 font-extrabold text-white">
+          <a href="#menu" onClick={() => setCartOpen(false)} className="rounded-full bg-brand px-6 py-3 font-extrabold text-white">
             Ver el menú
           </a>
         </div>
@@ -97,7 +97,7 @@ export function CartDrawer() {
                             <Plus className="size-3.5" />
                           </button>
                         </div>
-                        <button type="button" onClick={() => remove(i.key)} className="ml-auto grid size-8 place-items-center rounded-full text-muted hover:bg-red/10 hover:text-red" aria-label={`Eliminar ${p.nombre}`}>
+                        <button type="button" onClick={() => remove(i.key)} className="ml-auto grid size-8 place-items-center rounded-full text-muted hover:bg-brand/10 hover:text-brand" aria-label={`Eliminar ${p.nombre}`}>
                           <Trash2 className="size-4" />
                         </button>
                       </div>
@@ -118,7 +118,7 @@ export function CartDrawer() {
                     key={v}
                     className={clsx(
                       "flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 py-3 font-bold transition",
-                      data.tipo === v ? "border-red bg-red/5 text-red" : "border-line",
+                      data.tipo === v ? "border-brand bg-brand/5 text-brand" : "border-line",
                     )}
                   >
                     <input type="radio" name="tipo" value={v} checked={data.tipo === v} onChange={() => set("tipo", v)} className="sr-only" />

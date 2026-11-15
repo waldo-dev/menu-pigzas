@@ -46,7 +46,7 @@ tools/ilustraciones.py generador de ilustraciones
 | Productos, precios, tamaños, promos | `src/data/menu.ts` |
 | WhatsApp, horario, dirección, despacho, pagos | `src/config/site.ts` |
 | Fotos de Instagram, eventos, FAQ | `src/data/presencia.ts` |
-| Colores y tipografías | `@theme` en `src/app/globals.css` |
+| Colores y tipografías | `@theme` en `src/app/globals.css` (morado de marca `--color-brand: #9506b8`, sacado de los afiches) |
 
 Para pasar más adelante a un CMS o API, basta con que los datos cumplan los tipos de `src/types/menu.ts`.
 
@@ -59,17 +59,25 @@ python tools/ilustraciones.py   # genera public/ilustraciones/*.svg
 Para un producto nuevo, agrega una entrada en `PIZZAS` dentro del script (ingredientes y cantidades), corre el script y
 usa `imagen: "/ilustraciones/<id>.svg"`. Si después hay foto real, se cambia `imagen` y se marca `fotoReal: true`.
 
-## ⚠️ Pendiente de confirmar con Pigzas
+## Precios y datos
 
-- **Precios.** No están publicados; los de `data/menu.ts` son referenciales.
-- Costo de despacho (hoy "Por confirmar", `costoDelivery: null`).
-- Medios de pago.
-- Lista completa de productos, ingredientes de "Arma tu Pigza", clásicas y bebidas.
-- La promo "Pigza + Alitas" es un ejemplo.
+- **Promos: precios REALES** tomados de los afiches oficiales de Pigzas (guardados en `public/img/promos/`):
+  2x1 Familiar ($16.990 lun–jue / $17.990 fin de semana), 3x2 Familiar ($23.990), 2x1 Personal ($9.000),
+  Personal + acompañamiento ($7.490), Promo Fin de Semana ($13.490), La Promo Personal ($14.290 / $14.590),
+  Momentos Únicos ($17.690) y Me comí una Salchipapa ($19.990).
+- **Ingredientes reales** (afiche "Ingredientes"): toda Pigza lleva salsa de tomates casera, mozzarella y 2 ingredientes.
+- **Tamaños:** Personal y Familiar (no hay mediana).
+
+### ⚠️ Pendiente de confirmar con Pigzas
+- Precio de **pizzas sueltas y acompañamientos** (marcados con `precioReferencial: true` en `data/menu.ts`).
+- Las "Favoritas" son combinaciones sugeridas de 2 ingredientes reales; confirmar nombres.
+- Costo de despacho (hoy "Por confirmar") y medios de pago.
+- Link directo de Uber Eats ("pigzaspizzeria"); hoy apunta a la búsqueda.
+- Palitos de queso y mini donitas están agotados (`disponible: false`).
 - Dominio: `pigzas.cl` aparece en su WhatsApp pero no existe todavía.
 
 ## Fuentes de datos reales
 
-Instagram [@pigzas_](https://www.instagram.com/pigzas_/), TikTok [@pigzaspigzas](https://www.tiktok.com/@pigzaspigzas)
-y perfil de WhatsApp Business (noviembre 2026): dirección, horario, despacho a Puente Alto y La Florida, promo 2x1,
-"Arma tu Pigza" (hasta 4 ingredientes), eventos y ferias, logo y fotos.
+Instagram [@pigzas_](https://www.instagram.com/pigzas_/), TikTok [@pigzaspigzas](https://www.tiktok.com/@pigzaspigzas),
+Facebook pigzaspigzas, perfil de WhatsApp Business y afiches oficiales (noviembre 2026): dirección, horario, despacho a Puente Alto y La Florida, promo 2x1,
+"Arma tu Pigza" (2 ingredientes), promos con precios, eventos y ferias, logo y fotos.

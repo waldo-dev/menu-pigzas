@@ -1,11 +1,4 @@
-export type CategoryId =
-  | "promos"
-  | "especiales"
-  | "arma"
-  | "clasicas"
-  | "veggie"
-  | "acompanamientos"
-  | "bebidas";
+export type CategoryId = "promos" | "arma" | "favoritas" | "veggie" | "acompanamientos" | "bebidas";
 
 export interface Category {
   id: CategoryId;
@@ -34,8 +27,14 @@ export interface Product {
   /** Precio normal del PRIMER tamaño, para mostrar descuento. */
   precioAntes?: number;
   etiqueta?: string;
-  /** Producto armable: el cliente elige ingredientes. */
-  armable?: { max: number };
+  /** Lo que trae (promos/combos). */
+  incluye?: string[];
+  /** Afiche oficial de la promo (se muestra completo en la ficha). */
+  afiche?: string;
+  /** El cliente elige ingredientes: `max` por pizza, para `pizzas` pizzas (por defecto 1). */
+  armable?: { max: number; pizzas?: number };
+  /** Precio aún no confirmado por Pigzas (solo informativo para el equipo). */
+  precioReferencial?: boolean;
   disponible?: boolean;
 }
 

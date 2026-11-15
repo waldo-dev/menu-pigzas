@@ -1,4 +1,4 @@
-const ITEMS = ["🍕 Pigzaliciosas", "🔥 Horneadas a la piedra", "🐷 2x1 imperdible", "🤤 Arma tu Pigza", "🛵 Puente Alto · La Florida", "💜 Pigzas para todos"];
+const ITEMS = ["🍕 Pigzaliciosas", "🔥 2x1 Familiar $16.990", "🐷 3x2 Familiar $23.990", "🤤 Arma tu Pigza", "🍕 2x1 Personal $9.000", "🛵 Puente Alto · La Florida", "💜 ¡Nos gusta acompañarte!"];
 
 export function Ticker() {
   const row = [...ITEMS, ...ITEMS];

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
-import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { waLink } from "@/lib/whatsapp";
 
 export function Footer() {
@@ -11,12 +11,13 @@ export function Footer() {
         <div>
           <Image src="/logo.png" alt="Pigzas Pizzería" width={150} height={125} className="h-24 w-auto" />
           <p className="mt-4 max-w-xs text-pretty">
-            Pizzería artesanal de Puente Alto. Pigzas a la piedra, ingredientes frescos y mucho cariño. 🐷💜
+            Pizzería artesanal de Puente Alto. Pigzas a la piedra con salsa de tomates casera y mucho cariño. 🐷💜
           </p>
           <div className="mt-5 flex gap-3">
             {[
               { href: site.instagram.url, label: "Instagram", Icon: InstagramIcon },
               { href: site.tiktok.url, label: "TikTok", Icon: TikTokIcon },
+              { href: site.facebook.url, label: "Facebook", Icon: FacebookIcon },
               { href: waLink("¡Hola Pigzas! 🐷"), label: "WhatsApp", Icon: WhatsAppIcon },
             ].map(({ href, label, Icon }) => (
               <a
@@ -31,6 +32,9 @@ export function Footer() {
               </a>
             ))}
           </div>
+          <a href={site.uberEats.url} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-white/20">
+            También en <span className="rounded bg-[#06c167] px-1.5 text-xs font-black text-black">Uber Eats</span>
+          </a>
         </div>
 
         <div>

@@ -8,7 +8,7 @@ export function Faq() {
     <section className="bg-cream pb-20" aria-labelledby="faq-title">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="font-bold tracking-widest text-red uppercase">Preguntas frecuentes</p>
+          <p className="font-bold tracking-widest text-brand uppercase">Preguntas frecuentes</p>
           <h2 id="faq-title" className="mt-2 text-4xl font-extrabold">¿Tienes dudas? 🤔</h2>
           <p className="mt-3 text-muted">Si no encuentras tu respuesta, escríbenos y te ayudamos.</p>
           <a

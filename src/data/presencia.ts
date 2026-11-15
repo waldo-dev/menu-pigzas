@@ -49,15 +49,19 @@ export const FAQ = [
   },
   {
     q: "¿Puedo armar mi propia pizza?",
-    a: "¡Sí! En “Arma tu Pigza” eliges el tamaño y hasta 4 ingredientes de nuestra lista.",
+    a: "¡Sí! Toda Pigza lleva salsa de tomates casera, mozzarella y 2 ingredientes a elección: choclo, cebolla caramel, cebolla morada, pimentón, tomate, aceitunas, ají jalapeño, jamón vegano, choricillo, jamón, salame o pepperoni.",
   },
   {
-    q: "¿Tienen opciones vegetarianas y veganas?",
-    a: "Sí, tenemos Pigzas vegetarianas y una Vegan Pigza 100% vegetal.",
+    q: "¿Tienen opciones sin carne?",
+    a: "Sí: puedes armar tu Pigza con ingredientes veggie y tenemos jamón vegano.",
   },
   {
     q: "¿Hacen pizzas para eventos?",
     a: "Sí. Llevamos nuestras Pigzas a la piedra a cumpleaños, convivencias escolares, matrimonios y eventos de empresa. Cotiza por WhatsApp con la fecha, cantidad de personas y comuna.",
+  },
+  {
+    q: "¿Están en Uber Eats?",
+    a: "Sí, nos encuentras en Uber Eats como “pigzaspizzeria”. Si pides directo por WhatsApp, hablas con nosotros sin intermediarios.",
   },
   {
     q: "¿Cuál es el horario de atención?",

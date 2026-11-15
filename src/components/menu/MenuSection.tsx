@@ -92,7 +92,7 @@ export function MenuSection() {
   return (
     <section id="menu" className="scroll-mt-[72px] bg-cream pt-20 pb-16" aria-labelledby="menu-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center font-bold tracking-widest text-red uppercase">Nuestra carta</p>
+        <p className="text-center font-bold tracking-widest text-brand uppercase">Nuestra carta</p>
         <h2 id="menu-title" className="mt-2 text-center text-4xl font-extrabold sm:text-5xl">
           Elige tu Pigza 🍕
         </h2>

@@ -1,74 +1,104 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { productosDisponibles } from "@/data/menu";
-import { clp, descuento } from "@/lib/format";
+import { clp } from "@/lib/format";
+import type { Product } from "@/types/menu";
 import { useStore } from "@/components/store/StoreProvider";
-import { ProductCard } from "@/components/menu/ProductCard";
+
+const minPrice = (p: Product) => Math.min(...p.tamanos.map((t) => t.precio));
 
 export function Promos() {
   const { openProduct } = useStore();
   const promos = productosDisponibles.filter((p) => p.categoria === "promos");
   if (!promos.length) return null;
-  const [destacada, ...resto] = promos;
-  const off = destacada.precioAntes ? descuento(destacada.precioAntes, destacada.tamanos[0].precio) : 0;
+  const [top, ...resto] = promos;
 
   return (
-    <section id="promos" className="scroll-mt-[72px] bg-cream pt-20" aria-labelledby="promos-title">
+    <section id="promos" className="cheese-drip scroll-mt-[72px] bg-coal-grain pt-24 pb-20 text-cream" aria-labelledby="promos-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-bold tracking-widest text-red uppercase">Promos de la semana</p>
-            <h2 id="promos-title" className="mt-2 text-4xl font-extrabold sm:text-5xl">
-              Más Pigza, menos luca 🔥
-            </h2>
-          </div>
-        </div>
+        <p className="font-bold tracking-widest text-cheese uppercase">Promos Pigzas</p>
+        <h2 id="promos-title" className="mt-2 text-4xl font-extrabold text-white sm:text-5xl">
+          Más Pigza, menos luca 🔥
+        </h2>
+        <p className="mt-2 text-cream/70">Precios de nuestros afiches oficiales. Todas las Pigzas llevan 2 ingredientes a elección.</p>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-          {/* Promo destacada */}
-          <button
-            onClick={() => openProduct(destacada.id)}
-            className="group relative grid overflow-hidden rounded-[2rem] bg-red text-left text-white shadow-pop sm:grid-cols-[1.1fr_1fr]"
-          >
-            <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-white/10" />
-            <div aria-hidden className="absolute -right-10 -bottom-28 size-72 rounded-full bg-cheese/25" />
-            <div className="relative z-10 flex flex-col justify-center p-7 sm:p-9">
-              <span className="w-fit rounded-full bg-cheese px-3 py-1 text-sm font-extrabold text-ink">
-                {destacada.etiqueta ?? "Promo"} {off > 0 && `· -${off}%`}
-              </span>
-              <h3 className="mt-4 text-5xl font-black sm:text-6xl">{destacada.nombre}</h3>
-              <p className="mt-3 max-w-sm text-white/85">{destacada.descripcion}</p>
-              <div className="mt-6 flex items-end gap-3">
-                {destacada.precioAntes && <s className="text-lg text-white/60">{clp(destacada.precioAntes)}</s>}
-                <span className="font-display text-4xl font-black">
-                  <small className="mr-1 font-sans text-sm font-semibold opacity-80">desde</small>
-                  {clp(destacada.tamanos[0].precio)}
+        {/* Promo destacada */}
+        <button
+          onClick={() => openProduct(top.id)}
+          className="group relative mt-8 grid w-full overflow-hidden rounded-[2rem] bg-black text-left ring-1 ring-white/10 transition hover:ring-brand md:grid-cols-[1.15fr_0.85fr]"
+        >
+          <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10">
+            {top.etiqueta && <span className="w-fit rounded-full bg-cheese px-3 py-1 text-sm font-extrabold text-ink">{top.etiqueta}</span>}
+            <h3 className="mt-4 text-6xl font-black text-white [text-shadow:3px_3px_0_var(--color-brand)] sm:text-7xl">{top.nombre}</h3>
+            <p className="mt-3 max-w-md text-lg text-white/80">{top.descripcion}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {top.tamanos.map((t) => (
+                <span key={t.nombre} className="rounded-2xl border border-brand/60 bg-brand/15 px-4 py-2">
+                  <span className="block text-xs font-bold tracking-wide text-white/70 uppercase">{t.nombre}</span>
+                  <b className="font-display text-3xl text-white">{clp(t.precio)}</b>
                 </span>
-              </div>
-              <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 font-extrabold text-red transition group-hover:gap-3">
-                Lo quiero <ArrowRight className="size-5" />
-              </span>
+              ))}
             </div>
-            <div className="relative min-h-56">
-              <Image
-                src={destacada.imagenDestacada ?? destacada.imagen}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 400px, 90vw"
-                className="object-contain p-4 transition duration-500 group-hover:scale-105 group-hover:rotate-2"
-              />
-            </div>
-          </button>
-
-          <div className="grid gap-5">
-            {resto.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
+            <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition group-hover:gap-3">
+              Pedir 2x1 <ArrowRight className="size-5" />
+            </span>
           </div>
-        </div>
+          <div className="relative min-h-72 md:min-h-full">
+            <Image
+              src={top.afiche ?? top.imagen}
+              alt={`Afiche ${top.nombre}`}
+              fill
+              sizes="(min-width: 768px) 420px, 100vw"
+              className="object-cover object-[50%_35%] transition duration-700 group-hover:scale-105"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent md:via-transparent" />
+          </div>
+        </button>
+
+        {/* Resto de promos: carrusel en móvil, grilla en escritorio */}
+        <ul className="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          {resto.map((p) => (
+            <li key={p.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <PromoCard product={p} onOpen={() => openProduct(p.id)} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
+  );
+}
+
+function PromoCard({ product: p, onOpen }: { product: Product; onOpen: () => void }) {
+  const min = minPrice(p);
+  return (
+    <button
+      onClick={onOpen}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-black text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-brand"
+    >
+      <div className="relative aspect-[31/40] overflow-hidden">
+        <Image src={p.afiche ?? p.imagen} alt={`Afiche ${p.nombre}`} fill sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 78vw" className="object-cover transition duration-500 group-hover:scale-105" />
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-xl leading-tight font-extrabold text-white">{p.nombre}</h3>
+        <p className="mt-1 font-display text-2xl font-black text-white">
+          {p.tamanos.length > 1 && <small className="mr-1 font-sans text-xs font-bold text-white/60">desde</small>}
+          <span className="rounded-lg bg-brand px-2 py-0.5">{clp(min)}</span>
+        </p>
+        {p.incluye && (
+          <ul className="mt-2 flex-1 space-y-1 text-sm text-white/75">
+            {p.incluye.map((i) => (
+              <li key={i} className="flex gap-1.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand" /> {i}
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-brand py-2.5 font-extrabold text-white transition group-hover:bg-brand-dark">
+          Lo quiero <ArrowRight className="size-4" />
+        </span>
+      </div>
+    </button>
   );
 }

@@ -26,17 +26,23 @@ function ProductForm({ product: p }: { product: Product }) {
   const [size, setSize] = useState(0);
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
-  const [ingr, setIngr] = useState<string[]>([]);
-
   const max = p.armable?.max ?? 0;
-  const needsIngr = !!p.armable && ingr.length === 0;
+  const nPizzas = p.armable ? (p.armable.pizzas ?? 1) : 0;
+  /** ingredientes elegidos por cada pizza */
+  const [ingr, setIngr] = useState<string[][]>(() => Array.from({ length: nPizzas }, () => []));
+
+  const faltan = ingr.filter((g) => g.length === 0).length;
+  const needsIngr = !!p.armable && faltan > 0;
   const total = p.tamanos[size].precio * qty;
 
-  const toggle = (g: string) =>
-    setIngr((cur) => (cur.includes(g) ? cur.filter((x) => x !== g) : cur.length < max ? [...cur, g] : cur));
+  const toggle = (pi: number, g: string) =>
+    setIngr((all) =>
+      all.map((cur, i) => (i !== pi ? cur : cur.includes(g) ? cur.filter((x) => x !== g) : cur.length < max ? [...cur, g] : cur)),
+    );
 
   const submit = () => {
-    const fullNote = [ingr.join(", "), note.trim()].filter(Boolean).join(" · ");
+    const ingrNote = nPizzas > 1 ? ingr.map((g, i) => `Pizza ${i + 1}: ${g.join(" + ")}`).join(" | ") : (ingr[0] ?? []).join(" + ");
+    const fullNote = [ingrNote, note.trim()].filter(Boolean).join(" · ");
     add(p.id, size, qty, fullNote);
     closeProduct();
   };
@@ -44,72 +50,88 @@ function ProductForm({ product: p }: { product: Product }) {
   return (
     <>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="relative aspect-[16/10] bg-pig-soft">
-          <Image src={p.imagen} alt={p.nombre} fill sizes="520px" className="object-cover" />
-        </div>
+        {p.afiche ? (
+          <div className="relative aspect-[4/5] max-h-[46dvh] w-full bg-black">
+            <Image src={p.afiche} alt={`Afiche ${p.nombre}`} fill sizes="520px" className="object-contain" />
+          </div>
+        ) : (
+          <div className="relative aspect-[16/10] bg-pig-soft">
+            <Image src={p.imagen} alt={p.nombre} fill sizes="520px" className="object-cover" />
+          </div>
+        )}
         <div className="p-5 sm:p-6">
           {p.etiqueta && <span className="rounded-full bg-cheese px-2.5 py-1 text-xs font-extrabold">{p.etiqueta}</span>}
           <h2 className="mt-2 text-3xl font-extrabold">{p.nombre}</h2>
           <p className="mt-1.5 text-muted">{p.descripcion}</p>
+          {p.incluye && (
+            <ul className="mt-4 grid gap-1.5 rounded-2xl bg-brand-soft p-4 text-sm font-semibold">
+              {p.incluye.map((i) => (
+                <li key={i} className="flex gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-brand" /> {i}
+                </li>
+              ))}
+            </ul>
+          )}
 
           {p.tamanos.length > 1 && (
             <fieldset className="mt-6">
-              <legend className="mb-2 font-display text-lg font-extrabold">Elige el tamaño</legend>
+              <legend className="mb-2 font-display text-lg font-extrabold">{p.categoria === "promos" ? "Elige una opción" : "Elige el tamaño"}</legend>
               <div className="grid gap-2">
                 {p.tamanos.map((t, i) => (
                   <label
                     key={t.nombre}
                     className={clsx(
                       "flex cursor-pointer items-center justify-between rounded-2xl border-2 px-4 py-3 font-bold transition",
-                      size === i ? "border-red bg-red/5" : "border-line hover:border-pig",
+                      size === i ? "border-brand bg-brand/5" : "border-line hover:border-pig",
                     )}
                   >
                     <span className="flex items-center gap-3">
                       <input type="radio" name="size" className="sr-only" checked={size === i} onChange={() => setSize(i)} />
-                      <span className={clsx("grid size-5 place-items-center rounded-full border-2", size === i ? "border-red bg-red" : "border-line")}>
+                      <span className={clsx("grid size-5 place-items-center rounded-full border-2", size === i ? "border-brand bg-brand" : "border-line")}>
                         {size === i && <span className="size-2 rounded-full bg-white" />}
                       </span>
                       {t.nombre}
                     </span>
-                    <span className="text-red">{clp(t.precio)}</span>
+                    <span className="text-brand">{clp(t.precio)}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
           )}
 
-          {p.armable && (
-            <fieldset className="mt-6">
-              <legend className="mb-2 flex w-full items-baseline justify-between font-display text-lg font-extrabold">
-                Elige hasta {max} ingredientes
-                <span className={clsx("ml-2 rounded-full px-2 py-0.5 font-sans text-sm", ingr.length === max ? "bg-red text-white" : "bg-pig-soft text-red")}>
-                  {ingr.length}/{max}
-                </span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {INGREDIENTES.map((g) => {
-                  const on = ingr.includes(g);
-                  const disabled = !on && ingr.length >= max;
-                  return (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => toggle(g)}
-                      disabled={disabled}
-                      aria-pressed={on}
-                      className={clsx(
-                        "inline-flex items-center gap-1 rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition",
-                        on ? "border-red bg-red text-white" : "border-line hover:border-pig",
-                        disabled && "cursor-not-allowed opacity-40",
-                      )}
-                    >
-                      {on && <Check className="size-4" />} {g}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-          )}
+          {p.armable &&
+            ingr.map((sel, pi) => (
+              <fieldset key={pi} className="mt-6">
+                <legend className="mb-2 flex w-full items-baseline justify-between font-display text-lg font-extrabold">
+                  {nPizzas > 1 ? `Pizza ${pi + 1}: elige ${max} ingredientes` : `Elige ${max} ingredientes`}
+                  <span className={clsx("ml-2 rounded-full px-2 py-0.5 font-sans text-sm", sel.length === max ? "bg-brand text-white" : "bg-brand-soft text-brand")}>
+                    {sel.length}/{max}
+                  </span>
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {INGREDIENTES.map((g) => {
+                    const on = sel.includes(g);
+                    const disabled = !on && sel.length >= max;
+                    return (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => toggle(pi, g)}
+                        disabled={disabled}
+                        aria-pressed={on}
+                        className={clsx(
+                          "inline-flex items-center gap-1 rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition",
+                          on ? "border-brand bg-brand text-white" : "border-line hover:border-brand/40",
+                          disabled && "cursor-not-allowed opacity-40",
+                        )}
+                      >
+                        {on && <Check className="size-4" />} {g}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            ))}
 
           <label className="mt-6 block">
             <span className="font-display text-lg font-extrabold">Comentario <span className="font-sans text-sm font-semibold text-muted">(opcional)</span></span>
@@ -137,10 +159,10 @@ function ProductForm({ product: p }: { product: Product }) {
         <button
           onClick={submit}
           disabled={needsIngr}
-          className="flex flex-1 items-center justify-between gap-2 rounded-full bg-red px-6 py-3.5 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-red-dark)] transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
+          className="flex flex-1 items-center justify-between gap-2 rounded-full bg-brand px-6 py-3.5 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
         >
           {needsIngr ? (
-            <span className="w-full text-center text-base">Elige al menos 1 ingrediente</span>
+            <span className="w-full text-center text-base">{nPizzas > 1 ? `Faltan ingredientes en ${faltan} pizza${faltan > 1 ? "s" : ""}` : "Elige tus ingredientes"}</span>
           ) : (
             <>
               <span>Agregar</span>

@@ -3,6 +3,7 @@ import { ArrowDown, Bike, Camera } from "lucide-react";
 import { site } from "@/config/site";
 import { INSTAGRAM_POSTS } from "@/data/presencia";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Burst } from "@/components/ui/Burst";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { waLink } from "@/lib/whatsapp";
 
@@ -35,13 +36,13 @@ export function Hero() {
             Pizzas a la piedra que son{" "}
             <span className="relative inline-block text-cheese">
               Pigzaliciosas
-              <svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 w-full text-red" preserveAspectRatio="none">
+              <svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 w-full text-brand" preserveAspectRatio="none">
                 <path d="M2 14 Q 75 2 150 10 T 298 6" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
               </svg>
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-cream/75 lg:mx-0">
-            Masa artesanal, ingredientes frescos y harto queso. Arma tu pedido en un minuto y nos llega directo a
+            Salsa de tomates casera, harta mozzarella y promos 2x1 toda la semana. Arma tu pedido en un minuto y nos llega directo a
             WhatsApp. 🍕
           </p>
 
@@ -110,12 +111,13 @@ export function Hero() {
             height={216}
             className="absolute -bottom-10 -left-6 w-40 animate-float drop-shadow-[0_12px_20px_rgb(0_0_0/0.45)] sm:w-52"
           />
-          <div className="absolute -top-6 -right-3 grid size-28 rotate-12 place-items-center rounded-full bg-red text-center font-display leading-none text-white shadow-[4px_4px_0_#ffb800] sm:size-32">
-            <span>
+          <a href="#promos" aria-label="Ver promo 2x1 Familiar desde $16.990" className="absolute -top-8 -right-4 rotate-12 transition hover:scale-105 hover:rotate-6">
+            <Burst className="w-32 drop-shadow-[0_8px_16px_rgb(0_0_0/0.5)] sm:w-40">
               <span className="block text-4xl font-black sm:text-5xl">2x1</span>
-              <span className="text-sm font-bold">imperdible</span>
-            </span>
-          </div>
+              <span className="block text-[11px] font-bold sm:text-xs">Familiar desde</span>
+              <span className="block text-lg font-black sm:text-xl">$16.990</span>
+            </Burst>
+          </a>
         </div>
       </div>
     </section>

@@ -23,13 +23,13 @@ export function StatusBadge({ className, compact = false }: { className?: string
     <span
       className={clsx(
         "inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold whitespace-nowrap",
-        estado.abierto ? "bg-emerald-100 text-emerald-800" : "bg-red/10 text-red-dark",
+        estado.abierto ? "bg-emerald-100 text-emerald-800" : "bg-brand/10 text-brand-dark",
         className,
       )}
     >
       <span className="relative flex size-2">
         {estado.abierto && <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />}
-        <span className={clsx("relative inline-flex size-2 rounded-full", estado.abierto ? "bg-emerald-500" : "bg-red")} />
+        <span className={clsx("relative inline-flex size-2 rounded-full", estado.abierto ? "bg-emerald-500" : "bg-brand")} />
       </span>
       {estado.abierto ? "Abierto" : "Cerrado"}
       {!compact && <span className="font-semibold opacity-75">· {estado.detalle}</span>}

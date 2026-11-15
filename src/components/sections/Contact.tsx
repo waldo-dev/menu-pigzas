@@ -10,7 +10,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="overflow-hidden rounded-[2rem] bg-white shadow-card lg:grid lg:grid-cols-[1fr_1.1fr]">
           <div className="p-6 sm:p-10">
-            <p className="font-bold tracking-widest text-red uppercase">Contacto</p>
+            <p className="font-bold tracking-widest text-brand uppercase">Contacto</p>
             <h2 id="contacto-title" className="mt-2 text-4xl font-extrabold">Estamos en Puente Alto</h2>
             <div className="mt-4">
               <StatusBadge />
@@ -18,16 +18,16 @@ export function Contact() {
 
             <dl className="mt-8 grid gap-6">
               <div className="flex gap-4">
-                <dt><MapPin className="size-6 text-red" /><span className="sr-only">Dirección</span></dt>
+                <dt><MapPin className="size-6 text-brand" /><span className="sr-only">Dirección</span></dt>
                 <dd>
-                  <a href={site.mapaUrl} target="_blank" rel="noopener" className="font-bold hover:text-red">
+                  <a href={site.mapaUrl} target="_blank" rel="noopener" className="font-bold hover:text-brand">
                     {site.direccion.calle}, {site.direccion.comuna}
                   </a>
                   <p className="text-sm text-muted">Atención solo por WhatsApp</p>
                 </dd>
               </div>
               <div className="flex gap-4">
-                <dt><Clock className="size-6 text-red" /><span className="sr-only">Horario</span></dt>
+                <dt><Clock className="size-6 text-brand" /><span className="sr-only">Horario</span></dt>
                 <dd className="w-full">
                   {site.horariosTexto.map((h) => (
                     <p key={h.dias} className="flex justify-between gap-4 border-b border-dashed border-line py-1.5 last:border-0">
@@ -38,14 +38,14 @@ export function Contact() {
                 </dd>
               </div>
               <div className="flex gap-4">
-                <dt><Bike className="size-6 text-red" /><span className="sr-only">Despacho</span></dt>
+                <dt><Bike className="size-6 text-brand" /><span className="sr-only">Despacho</span></dt>
                 <dd>
                   <b>Despacho a {site.comunasDespacho.join(" y ")}</b>
                   <p className="text-sm text-muted">El costo se confirma por WhatsApp según tu dirección.</p>
                 </dd>
               </div>
               <div className="flex gap-4">
-                <dt><CreditCard className="size-6 text-red" /><span className="sr-only">Medios de pago</span></dt>
+                <dt><CreditCard className="size-6 text-brand" /><span className="sr-only">Medios de pago</span></dt>
                 <dd className="flex flex-wrap gap-2">
                   {site.mediosPago.map((m) => (
                     <span key={m} className="rounded-full bg-cream px-3 py-1 text-sm font-bold">{m}</span>

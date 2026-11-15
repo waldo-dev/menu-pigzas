@@ -2,99 +2,160 @@ import type { Category, Product } from "@/types/menu";
 
 /**
  * MENÚ DE PIGZAS
- * ⚠️ Los PRECIOS no están publicados en sus redes: son REFERENCIALES.
- * Cuando llegue el catálogo oficial, se reemplazan aquí (o se conecta a un CMS/API
- * manteniendo los mismos tipos de `@/types/menu`).
+ * Fuente: afiches oficiales de Pigzas (reenviados por WhatsApp, 2026).
+ *  - Promos: precios REALES de los afiches.
+ *  - Pizzas sueltas y acompañamientos: los afiches no traen precio → `precioReferencial: true`.
+ * Tamaños: Personal y Familiar (no trabajan mediana). Toda Pigza lleva 2 ingredientes.
  */
 
 export const CATEGORIAS: Category[] = [
-  { id: "promos", nombre: "Promos", icono: "🔥", descripcion: "Para compartir y ahorrar" },
-  { id: "especiales", nombre: "De la Casa", icono: "🐷", descripcion: "Las regalonas de nuestros clientes" },
-  { id: "arma", nombre: "Arma tu Pigza", icono: "🤤", descripcion: "Hasta 4 ingredientes a tu gusto" },
-  { id: "clasicas", nombre: "Clásicas", icono: "🍕", descripcion: "Las de siempre, a la piedra" },
-  { id: "veggie", nombre: "Veggie y Vegan", icono: "💚", descripcion: "Sin carne, con todo el sabor" },
-  { id: "acompanamientos", nombre: "Para acompañar", icono: "🍗", descripcion: "El complemento perfecto" },
-  { id: "bebidas", nombre: "Bebidas", icono: "🥤" },
+  { id: "promos", nombre: "Promos", icono: "🔥", descripcion: "Precios de nuestros afiches oficiales" },
+  { id: "arma", nombre: "Arma tu Pigza", icono: "🤤", descripcion: "Salsa casera, mozzarella y 2 ingredientes a tu gusto" },
+  { id: "favoritas", nombre: "Favoritas", icono: "🍕", descripcion: "Nuestras combinaciones más pedidas" },
+  { id: "veggie", nombre: "Veggie", icono: "💚", descripcion: "Sin carne, con todo el sabor" },
+  { id: "acompanamientos", nombre: "Para acompañar", icono: "🍗", descripcion: "¿Desea agregar a su pedido?" },
+  { id: "bebidas", nombre: "Bebidas", icono: "🥤", descripcion: "Según stock disponible" },
 ];
 
-/** Ingredientes de "Arma tu Pigza" (vistos en sus historias). CONFIRMAR lista completa. */
+/** Ingredientes vigentes (afiche "Ingredientes"). Base: salsa de tomates receta casera + queso mozzarella. */
 export const INGREDIENTES = [
-  "Jamón", "Tocino", "Choricillo", "Pepperoni", "Pollo", "Champiñón",
-  "Cebolla caramelizada", "Pimentón", "Aceituna", "Choclo", "Tomate", "Piña",
+  "Choclo", "Cebolla caramel", "Cebolla morada", "Pimentón", "Tomate", "Aceitunas",
+  "Ají jalapeño", "Jamón vegano", "Choricillo", "Jamón", "Salame", "Pepperoni",
 ] as const;
 
-/** Precios base REFERENCIALES */
-/** Pigzas trabaja solo 2 tamaños: Individual y Familiar */
-const P = { individual: 4990, familiar: 12990 };
-const tamanos = (extraInd = 0, extraFam = extraInd) => [
-  { nombre: "Individual", precio: P.individual + extraInd },
-  { nombre: "Familiar", precio: P.familiar + extraFam },
+/** Toda Pigza lleva 2 ingredientes */
+const DOS = { max: 2 } as const;
+
+/** Precio de pizza suelta: NO publicado → referencial */
+const PIZZA = [
+  { nombre: "Personal", precio: 5990 },
+  { nombre: "Familiar", precio: 11990 },
 ];
 
-export const PRODUCTOS: Product[] = [
-  // ---------- PROMOS ----------
-  {
-    id: "promo-2x1",
-    categoria: "promos",
-    nombre: "2x1 Pigzas",
-    descripcion: "¡El imperdible! 2 Pigzas artesanales a la piedra al precio de 1. Indica tus sabores en el comentario.",
-    imagen: "/ilustraciones/promo-2x1.svg",
-    imagenDestacada: "/ilustraciones/promo-2x1-solo.svg",
-    tamanos: [
-      { nombre: "2 Individuales", precio: P.individual },
-      { nombre: "2 Familiares", precio: P.familiar },
-    ],
-    precioAntes: P.individual * 2,
-    etiqueta: "Imperdible",
-  },
-  {
-    id: "promo-pigza-alitas",
-    categoria: "promos",
-    nombre: "Pigza + Alitas BBQ",
-    descripcion: "Pigza familiar de la casa + porción de alitas en salsa barbacoa.",
-    imagen: "/ilustraciones/promo-pigza-alitas.svg",
-    tamanos: [{ nombre: "Única", precio: 16990 }],
-    precioAntes: 19980,
-    etiqueta: "Combo",
-  },
+const pizza = (id: string, nombre: string, ingredientes: string, extra: Partial<Product> = {}): Product => ({
+  id,
+  categoria: "favoritas",
+  nombre,
+  descripcion: `Salsa de tomates casera, mozzarella, ${ingredientes}.`,
+  imagen: `/ilustraciones/${id}.svg`,
+  tamanos: PIZZA,
+  precioReferencial: true,
+  ...extra,
+});
 
-  // ---------- DE LA CASA ----------
+export const PRODUCTOS: Product[] = [
+  // ---------- PROMOS (precios reales de los afiches) ----------
   {
-    id: "pigza-tocina",
-    categoria: "especiales",
-    nombre: "Pigza Tocina",
-    descripcion: "La regalona de nuestros clientes: mozzarella, tocino, pollo, champiñón y salsa BBQ.",
-    imagen: "/img/pigza-tocina.jpg",
-    fotoReal: true,
+    id: "2x1-familiar",
+    categoria: "promos",
+    nombre: "2x1 Familiar",
+    descripcion: "2 Pigzas familiares de 2 ingredientes cada una. ¡Disfruta en familia!",
+    imagen: "/img/promos/2x1-familiar-lunes-a-jueves.jpg",
+    afiche: "/img/promos/2x1-familiar-lunes-a-jueves.jpg",
+    imagenDestacada: "/ilustraciones/promo-2x1-solo.svg",
+    incluye: ["2 Pigzas familiares", "2 ingredientes cada una"],
     tamanos: [
-      { nombre: "Individual", precio: 6490 },
-      { nombre: "Familiar", precio: 14990 },
+      { nombre: "Lunes a jueves", precio: 16990 },
+      { nombre: "Fin de semana", precio: 17990 },
     ],
-    etiqueta: "La regalona",
+    armable: { max: 2, pizzas: 2 },
+    etiqueta: "La más pedida",
   },
   {
-    id: "pepperoni-pimenton",
-    categoria: "especiales",
-    nombre: "Pepperoni Pimentón",
-    descripcion: "Mozzarella, abundante pepperoni y pimentón verde, horneada a la piedra.",
-    imagen: "/img/instagram/DefYchLTlXF.jpg",
-    fotoReal: true,
-    tamanos: [
-      { nombre: "Individual", precio: 5990 },
-      { nombre: "Familiar", precio: 12990 },
-    ],
-    etiqueta: "Favorita",
+    id: "3x2-familiar",
+    categoria: "promos",
+    nombre: "3x2 Familiar",
+    descripcion: "3 Pigzas familiares de 2 ingredientes cada una. Para el carrete o la junta.",
+    imagen: "/img/promos/3x2-familiar.jpg",
+    afiche: "/img/promos/3x2-familiar.jpg",
+    incluye: ["3 Pigzas familiares", "2 ingredientes cada una"],
+    tamanos: [{ nombre: "Promo", precio: 23990 }],
+    armable: { max: 2, pizzas: 3 },
+    etiqueta: "3x2",
   },
   {
-    id: "pigza-choriza",
-    categoria: "especiales",
-    nombre: "Pigza Choriza",
-    descripcion: "Mozzarella, champiñones salteados, choricillo y cebolla caramelizada.",
-    imagen: "/ilustraciones/pigza-choriza.svg",
+    id: "2x1-personal",
+    categoria: "promos",
+    nombre: "2x1 Personal",
+    descripcion: "2 Pigzas personales de 2 ingredientes.",
+    imagen: "/img/promos/personal-2x1-y-opciones.jpg",
+    afiche: "/img/promos/personal-2x1-y-opciones.jpg",
+    incluye: ["2 Pigzas personales", "2 ingredientes cada una"],
+    tamanos: [{ nombre: "Promo", precio: 9000 }],
+    armable: { max: 2, pizzas: 2 },
+    etiqueta: "2x1",
+  },
+  {
+    id: "personal-elige-opcion",
+    categoria: "promos",
+    nombre: "Personal + Acompañamiento",
+    descripcion: "Pigza personal de 2 ingredientes + elige un acompañamiento.",
+    imagen: "/img/promos/personal-2x1-y-opciones.jpg",
+    afiche: "/img/promos/personal-2x1-y-opciones.jpg",
+    incluye: ["1 Pigza personal de 2 ingredientes", "1 acompañamiento a elección"],
     tamanos: [
-      { nombre: "Individual", precio: 6290 },
-      { nombre: "Familiar", precio: 13990 },
+      { nombre: "+ 4 Nuggets", precio: 7490 },
+      { nombre: "+ 4 Aros de cebolla", precio: 7490 },
+      { nombre: "+ 3 Empanadas de queso", precio: 7490 },
+      { nombre: "+ 3 Tutitos krispi", precio: 7490 },
     ],
+    armable: DOS,
+    etiqueta: "Elige una opción",
+  },
+  {
+    id: "promo-fin-de-semana",
+    categoria: "promos",
+    nombre: "Promo Fin de Semana",
+    descripcion: "2 Pigzas personales de 2 ingredientes + 5 empanadas de queso + bebida lata.",
+    imagen: "/img/promos/fin-de-semana-empanadas.jpg",
+    afiche: "/img/promos/fin-de-semana-empanadas.jpg",
+    incluye: ["2 Pigzas personales de 2 ingredientes", "5 empanadas de queso", "Bebida lata (según stock)"],
+    tamanos: [{ nombre: "Promo", precio: 13490 }],
+    armable: { max: 2, pizzas: 2 },
+  },
+  {
+    id: "promo-personal-aros",
+    categoria: "promos",
+    nombre: "La Promo Personal · Aros",
+    descripcion: "2 Pigzas personales + papa frita individual + 10 aritos de cebolla + bebida lata.",
+    imagen: "/img/promos/promo-personal-aros.jpg",
+    afiche: "/img/promos/promo-personal-aros.jpg",
+    incluye: ["2 Pigzas personales de 2 ingredientes", "Papa frita individual", "10 aritos de cebolla", "Bebida lata (según stock)"],
+    tamanos: [{ nombre: "Promo", precio: 14290 }],
+    armable: { max: 2, pizzas: 2 },
+  },
+  {
+    id: "promo-personal-nuggets",
+    categoria: "promos",
+    nombre: "La Promo Personal · Nuggets",
+    descripcion: "2 Pigzas personales + papa frita individual + 10 nuggets de pollo + bebida lata.",
+    imagen: "/img/promos/promo-personal-nuggets.jpg",
+    afiche: "/img/promos/promo-personal-nuggets.jpg",
+    incluye: ["2 Pigzas personales de 2 ingredientes", "Papa frita individual", "10 nuggets de pollo", "Bebida lata (según stock)"],
+    tamanos: [{ nombre: "Promo", precio: 14590 }],
+    armable: { max: 2, pizzas: 2 },
+  },
+  {
+    id: "momentos-unicos",
+    categoria: "promos",
+    nombre: "Momentos Únicos",
+    descripcion: "Pigza familiar de 2 ingredientes + 12 nuggets + bebida.",
+    imagen: "/img/promos/momentos-unicos.jpg",
+    afiche: "/img/promos/momentos-unicos.jpg",
+    incluye: ["1 Pigza familiar de 2 ingredientes", "12 nuggets", "Bebida (según stock)"],
+    tamanos: [{ nombre: "Promo", precio: 17690 }],
+    armable: DOS,
+  },
+  {
+    id: "me-comi-una-salchipapa",
+    categoria: "promos",
+    nombre: "Me comí una Salchipapa",
+    descripcion: "Pigza familiar de 2 ingredientes + salchipapa familiar + bebida.",
+    imagen: "/img/promos/me-comi-una-salchipapa.jpg",
+    afiche: "/img/promos/me-comi-una-salchipapa.jpg",
+    incluye: ["1 Pigza familiar de 2 ingredientes", "Salchipapa familiar", "Bebida (según stock)"],
+    tamanos: [{ nombre: "Promo", precio: 19990 }],
+    armable: DOS,
   },
 
   // ---------- ARMA TU PIGZA ----------
@@ -102,105 +163,45 @@ export const PRODUCTOS: Product[] = [
     id: "arma-tu-pigza",
     categoria: "arma",
     nombre: "Arma tu Pigza",
-    descripcion: "Salsa de tomate y mozzarella + hasta 4 ingredientes a tu gusto.",
+    descripcion: "Salsa de tomates receta casera + queso mozzarella + 2 ingredientes a tu gusto.",
     imagen: "/ilustraciones/arma-tu-pigza.svg",
-    armable: { max: 4 },
-    tamanos: tamanos(1000),
+    armable: DOS,
+    tamanos: PIZZA,
+    precioReferencial: true,
     etiqueta: "Tú eliges",
   },
 
-  // ---------- CLÁSICAS ----------
-  {
-    id: "napolitana",
-    categoria: "clasicas",
-    nombre: "Napolitana",
-    descripcion: "Salsa de tomate, mozzarella, jamón, tomate, aceitunas y orégano.",
-    imagen: "/ilustraciones/napolitana.svg",
-    tamanos: tamanos(),
-  },
-  {
-    id: "hawaiana",
-    categoria: "clasicas",
-    nombre: "Hawaiana",
-    descripcion: "Salsa de tomate, mozzarella, jamón y piña.",
-    imagen: "/ilustraciones/hawaiana.svg",
-    tamanos: tamanos(),
-  },
-  {
-    id: "carnivora",
-    categoria: "clasicas",
-    nombre: "Carnívora",
-    descripcion: "Mozzarella, jamón, pepperoni, choricillo y pollo.",
-    imagen: "/ilustraciones/carnivora.svg",
-    tamanos: tamanos(500, 1500),
-  },
-  {
-    id: "jamon-queso",
-    categoria: "clasicas",
-    nombre: "Jamón Queso",
-    descripcion: "La de siempre: salsa de tomate, mozzarella y jamón.",
-    imagen: "/ilustraciones/jamon-queso.svg",
-    tamanos: tamanos(),
-  },
+  // ---------- FAVORITAS (combinaciones de 2 ingredientes) ----------
+  pizza("pepperoni-pimenton", "Pepperoni Pimentón", "pepperoni y pimentón", {
+    imagen: "/img/instagram/DefYchLTlXF.jpg",
+    fotoReal: true,
+    etiqueta: "Favorita",
+  }),
+  pizza("pepperoni-jalapeno", "Pepperoni Picante", "pepperoni y ají jalapeño", { etiqueta: "Picante 🌶️" }),
+  pizza("choricillo-cebolla", "Choricillo Caramel", "choricillo y cebolla caramelizada"),
+  pizza("salame-aceituna", "Salame Aceituna", "salame y aceitunas"),
+  pizza("jamon-tomate", "Jamón Tomate", "jamón y tomate"),
 
   // ---------- VEGGIE ----------
-  {
-    id: "vegetariana",
-    categoria: "veggie",
-    nombre: "Vegetariana",
-    descripcion: "Mozzarella, champiñón, pimentón, choclo, aceitunas y cebolla morada.",
-    imagen: "/ilustraciones/vegetariana.svg",
-    tamanos: tamanos(500),
-  },
-  {
-    id: "vegan-pigza",
-    categoria: "veggie",
-    nombre: "Vegan Pigza",
-    descripcion: "100% vegetal: queso vegano, champiñón, pimentón, tomate y aceitunas.",
-    imagen: "/ilustraciones/vegan-pigza.svg",
-    tamanos: tamanos(1000, 1500),
-    etiqueta: "Vegana",
-  },
+  pizza("choclo-tomate", "Choclo Tomate", "choclo y tomate", { categoria: "veggie", etiqueta: "Veggie" }),
+  pizza("jamon-vegano-cebolla", "Jamón Vegano", "jamón vegano y cebolla morada", { categoria: "veggie", etiqueta: "Jamón vegano" }),
 
-  // ---------- ACOMPAÑAMIENTOS ----------
-  {
-    id: "alitas-bbq",
-    categoria: "acompanamientos",
-    nombre: "Alitas BBQ",
-    descripcion: "Nuestras alitas en salsa barbacoa. Un buen complemento para toda ocasión.",
-    imagen: "/img/alitas-bbq.jpg",
-    fotoReal: true,
-    tamanos: [
-      { nombre: "6 unid.", precio: 5490 },
-      { nombre: "12 unid.", precio: 9990 },
-    ],
-  },
-  {
-    id: "salchipapas",
-    categoria: "acompanamientos",
-    nombre: "Salchipapas",
-    descripcion: "Papas fritas con vienesas y salsas a elección.",
-    imagen: "/ilustraciones/salchipapas.svg",
-    tamanos: [{ nombre: "Porción", precio: 4990 }],
-  },
+  // ---------- ACOMPAÑAMIENTOS (afiche "Desea agregar a su pedido") ----------
+  { id: "papitas-fritas", categoria: "acompanamientos", nombre: "Papitas fritas caseras", descripcion: "Papas fritas caseras, doraditas.", imagen: "/img/agregados/papas-fritas.jpg", tamanos: [{ nombre: "Individual", precio: 2990 }], precioReferencial: true },
+  { id: "salchipapas", categoria: "acompanamientos", nombre: "Salchipapas", descripcion: "Papas fritas con vienesas y salsas.", imagen: "/img/agregados/salchipapas.jpg", tamanos: [{ nombre: "Individual", precio: 3990 }, { nombre: "Familiar", precio: 6990 }], precioReferencial: true },
+  { id: "empanadas-queso", categoria: "acompanamientos", nombre: "Empanadas de queso", descripcion: "Empanaditas fritas de queso.", imagen: "/img/agregados/empanadas-queso.jpg", tamanos: [{ nombre: "3 unid.", precio: 2990 }, { nombre: "5 unid.", precio: 4490 }], precioReferencial: true },
+  { id: "nuggets", categoria: "acompanamientos", nombre: "Nuggets de pollo", descripcion: "Nuggets crujientes.", imagen: "/img/agregados/nuggets.jpg", tamanos: [{ nombre: "6 unid.", precio: 2990 }, { nombre: "12 unid.", precio: 5490 }], precioReferencial: true },
+  { id: "alitas-bbq", categoria: "acompanamientos", nombre: "Alitas BBQ", descripcion: "Nuestras alitas en salsa barbacoa. Un buen complemento para toda ocasión.", imagen: "/img/alitas-bbq.jpg", fotoReal: true, tamanos: [{ nombre: "6 unid.", precio: 5490 }, { nombre: "12 unid.", precio: 9990 }], precioReferencial: true },
+  { id: "tutitos-krispi", categoria: "acompanamientos", nombre: "Tutitos krispi", descripcion: "Pollo apanado y crujiente.", imagen: "/img/agregados/tutitos-krispi.jpg", tamanos: [{ nombre: "3 unid.", precio: 3990 }], precioReferencial: true },
+  { id: "aritos-cebolla", categoria: "acompanamientos", nombre: "Aritos de cebolla", descripcion: "Aros de cebolla apanados.", imagen: "/img/agregados/aritos-cebolla.jpg", tamanos: [{ nombre: "6 unid.", precio: 2490 }, { nombre: "10 unid.", precio: 3490 }], precioReferencial: true },
+  { id: "salsas", categoria: "acompanamientos", nombre: "Salsas", descripcion: "Para acompañar. Indica cuál en el comentario.", imagen: "/img/agregados/salsas.jpg", tamanos: [{ nombre: "Porción", precio: 500 }], precioReferencial: true },
+  // Agotados en el afiche: se dejan listos para reactivar
+  { id: "palitos-queso", categoria: "acompanamientos", nombre: "Palitos de queso", descripcion: "Palitos de queso apanados.", imagen: "/img/agregados/nuggets.jpg", tamanos: [{ nombre: "Porción", precio: 3990 }], disponible: false },
+  { id: "mini-donitas", categoria: "acompanamientos", nombre: "Mini donitas artesanales", descripcion: "Donitas artesanales.", imagen: "/img/agregados/nuggets.jpg", tamanos: [{ nombre: "Porción", precio: 2990 }], disponible: false },
 
   // ---------- BEBIDAS ----------
-  {
-    id: "bebida-lata",
-    categoria: "bebidas",
-    nombre: "Bebida en lata",
-    descripcion: "350 ml. Indica el sabor en el comentario.",
-    imagen: "/ilustraciones/bebida-lata.svg",
-    tamanos: [{ nombre: "350 ml", precio: 1500 }],
-  },
-  {
-    id: "bebida-15",
-    categoria: "bebidas",
-    nombre: "Bebida 1.5 L",
-    descripcion: "Para compartir. Indica el sabor en el comentario.",
-    imagen: "/ilustraciones/bebida-15.svg",
-    tamanos: [{ nombre: "1.5 L", precio: 2990 }],
-  },
+  { id: "bebida-lata", categoria: "bebidas", nombre: "Bebida lata", descripcion: "Coca-Cola, Sprite, Fanta y más, según stock. Indica cuál en el comentario.", imagen: "/ilustraciones/bebida-lata.svg", tamanos: [{ nombre: "350 ml", precio: 1500 }], precioReferencial: true },
+  { id: "bebida-15", categoria: "bebidas", nombre: "Bebida 1.5 L", descripcion: "Kem, Bilz, Pepsi y más, según stock. Indica cuál en el comentario.", imagen: "/img/agregados/bebidas.jpg", tamanos: [{ nombre: "1.5 L", precio: 2990 }], precioReferencial: true },
 ];
 
 export const productosDisponibles = PRODUCTOS.filter((p) => p.disponible !== false);

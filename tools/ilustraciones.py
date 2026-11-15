@@ -162,7 +162,26 @@ def t_albahaca(x, y, rng, s=1):
     return f'<path d="M0,-10 C8,-4 8,6 0,10 C-8,6 -8,-4 0,-10Z" fill="#3f9b3a" stroke="{INK}" stroke-width="1.8" transform="translate({x:.1f} {y:.1f}) rotate({a:.0f}) scale({s})"/><path d="M{x:.1f},{y-8:.1f} L{x:.1f},{y+8:.1f}" stroke="#7cc46f" stroke-width="1.2" transform="rotate({a:.0f} {x:.1f} {y:.1f})"/>'
 
 
+def t_salame(x, y, rng, s=1):
+    r = 12 * s
+    fat = "".join(f'<circle cx="{x+rng.uniform(-r*.6,r*.6):.1f}" cy="{y+rng.uniform(-r*.6,r*.6):.1f}" r="{rng.uniform(1.2,2.2)*s:.1f}" fill="#f6d7d0"/>' for _ in range(6))
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#8f2a35" stroke="{INK}" stroke-width="2"/>{fat}'
+
+
+def t_jalapeno(x, y, rng, s=1):
+    r = 7 * s
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#2f8f3a" stroke="{INK}" stroke-width="1.8"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r*.55:.1f}" fill="#bfe3a6"/>'
+            f'<circle cx="{x-1.5:.1f}" cy="{y:.1f}" r="1" fill="#f3f0c8"/><circle cx="{x+1.5:.1f}" cy="{y+1:.1f}" r="1" fill="#f3f0c8"/>')
+
+
+def t_jamon_vegano(x, y, rng, s=1):
+    a = rng.uniform(0, 360)
+    return f'<path d="{blob(0,0,11*s,6,.18,rng)}" fill="#f2c6a8" stroke="{INK}" stroke-width="2" transform="translate({x:.1f} {y:.1f}) rotate({a:.0f})"/><path d="M{x-5:.1f},{y-2:.1f} q5,-4 10,0" fill="none" stroke="#7cc46f" stroke-width="1.6"/>'
+
+
 TOP = {
+    "salame": (t_salame, 28), "jalapeno": (t_jalapeno, 18), "jamon_vegano": (t_jamon_vegano, 26),
     "pepperoni": (t_pepperoni, 32), "aceituna": (t_aceituna, 18), "champinon": (t_champinon, 26),
     "pimenton": (t_pimenton, 18), "choclo": (t_choclo, 18), "jamon": (t_jamon, 26), "tocino": (t_tocino, 36),
     "choricillo": (t_choricillo, 20), "pollo": (t_pollo, 20), "pina": (t_pina, 20), "tomate": (t_tomate, 30),
@@ -325,6 +344,13 @@ PIZZAS = {
     "vegan-pigza": ([("champinon", 5), ("pimenton", 6), ("tomate", 4), ("aceituna", 6), ("albahaca", 4)], 107, {"queso": "#fff1c9", "queso2": "#fffaf0"}),
     "pigza-tocina": ([("tocino", 6), ("pollo", 6), ("champinon", 6)], 108, {"bbq": True}),
     "pepperoni-pimenton": ([("pepperoni", 10), ("pimenton", 12)], 109, {}),
+    # Combinaciones de 2 ingredientes con la lista real de Pigzas (2026)
+    "jamon-tomate": ([("jamon", 7), ("tomate", 6)], 110, {}),
+    "choricillo-cebolla": ([("choricillo", 9), ("cebolla", 10)], 111, {}),
+    "salame-aceituna": ([("salame", 8), ("aceituna", 9)], 112, {}),
+    "pepperoni-jalapeno": ([("pepperoni", 9), ("jalapeno", 10)], 113, {}),
+    "choclo-tomate": ([("choclo", 10), ("tomate", 6)], 114, {}),
+    "jamon-vegano-cebolla": ([("jamon_vegano", 8), ("cebolla_morada", 9)], 115, {}),
 }
 
 if __name__ == "__main__":

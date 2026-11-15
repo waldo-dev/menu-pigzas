@@ -2,8 +2,8 @@ import Image from "next/image";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 const STEPS = [
-  { n: 1, title: "Elige tus Pigzas", text: "Promos, las de la casa o arma la tuya con hasta 4 ingredientes.", img: "/ilustraciones/arma-tu-pigza.svg" },
-  { n: 2, title: "Arma tu pedido", text: "Súmale alitas, salchipapas o bebida. Elige despacho o retiro.", img: "/ilustraciones/promo-pigza-alitas.svg" },
+  { n: 1, title: "Elige tus Pigzas", text: "Una promo, una favorita o arma la tuya con 2 ingredientes.", img: "/ilustraciones/arma-tu-pigza.svg" },
+  { n: 2, title: "Arma tu pedido", text: "Súmale nuggets, salchipapas, empanadas o bebida. Elige despacho o retiro.", img: "/ilustraciones/promo-pigza-alitas.svg" },
   { n: 3, title: "Envíalo por WhatsApp", text: "Nos llega con todo el detalle y te confirmamos por el mismo chat.", img: null },
 ];
 
@@ -13,7 +13,7 @@ export function HowToOrder() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="rounded-[2rem] bg-white p-6 shadow-card sm:p-10">
           <div className="text-center">
-            <p className="font-bold tracking-widest text-red uppercase">Así de simple</p>
+            <p className="font-bold tracking-widest text-brand uppercase">Así de simple</p>
             <h2 id="como-title" className="mt-2 text-4xl font-extrabold">Pedir es facilito 🐷</h2>
           </div>
           <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
@@ -30,7 +30,7 @@ export function HowToOrder() {
                       <WhatsAppIcon className="size-14" />
                     </span>
                   )}
-                  <span className="absolute top-1 left-1 grid size-9 place-items-center rounded-full bg-red font-display text-lg font-black text-white shadow">
+                  <span className="absolute top-1 left-1 grid size-9 place-items-center rounded-full bg-brand font-display text-lg font-black text-white shadow">
                     {s.n}
                   </span>
                 </div>

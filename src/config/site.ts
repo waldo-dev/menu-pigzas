@@ -8,13 +8,16 @@ export const site = {
   nombreCorto: "Pigzas",
   slogan: "Son Pigzaliciosas",
   descripcion:
-    "Pizzería artesanal en Puente Alto. Pizzas a la piedra con ingredientes frescos, promo 2x1, Arma tu Pigza y despacho a Puente Alto y La Florida. Pide fácil por WhatsApp.",
+    "Pizzería artesanal en Puente Alto. Pigzas a la piedra con salsa de tomates casera, promos 2x1 y 3x2, Arma tu Pigza y despacho a Puente Alto y La Florida. Pide fácil por WhatsApp.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pigzas.cl",
 
   whatsapp: "56935895899",
   telefonoVisible: "+56 9 3589 5899",
   instagram: { url: "https://www.instagram.com/pigzas_/", usuario: "@pigzas_", seguidores: 1510, publicaciones: 291 },
   tiktok: { url: "https://www.tiktok.com/@pigzaspigzas", usuario: "@pigzaspigzas", meGusta: 687 },
+  facebook: { url: "https://www.facebook.com/pigzaspigzas", usuario: "pigzaspigzas" },
+  /** Aparecen en Uber Eats como "pigzaspizzeria" (afiches). Link de búsqueda hasta tener el directo. */
+  uberEats: { url: "https://www.ubereats.com/cl/search?q=pigzas", usuario: "pigzaspizzeria" },
 
   direccion: {
     calle: "Araucaria 666",

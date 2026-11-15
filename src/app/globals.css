@@ -11,15 +11,19 @@
   --color-coal-2: #2a1a14;
   --color-muted: #6f5b55;
   --color-line: #f0dfd3;
+  /* morado de marca (afiches de Pigzas) */
+  --color-brand: #9506b8;
+  --color-brand-dark: #6a0384;
+  --color-brand-soft: #f3e3fa;
+  /* rojo del logo */
   --color-red: #d01c2b;
-  --color-red-dark: #a3111e;
   --color-cheese: #ffb800;
   --color-cheese-soft: #fff1c7;
   --color-pig: #f7b5b8;
   --color-pig-soft: #ffe6e8;
   --color-wa: #25d366;
   --color-wa-dark: #128c4a;
-  --color-grape: #7b2cbf;
+  --color-grape: #5b0a74;
 
   --font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
   --font-sans: var(--font-nunito), system-ui, sans-serif;
