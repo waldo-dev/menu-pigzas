@@ -24,11 +24,11 @@ export const INGREDIENTES = [
 ] as const;
 
 /** Precios base REFERENCIALES */
-const P = { individual: 4990, mediana: 8990, familiar: 12990 };
-const tres = (extra = 0) => [
-  { nombre: "Individual", precio: P.individual + extra },
-  { nombre: "Mediana", precio: P.mediana + extra },
-  { nombre: "Familiar", precio: P.familiar + extra },
+/** Pigzas trabaja solo 2 tamaños: Individual y Familiar */
+const P = { individual: 4990, familiar: 12990 };
+const tamanos = (extraInd = 0, extraFam = extraInd) => [
+  { nombre: "Individual", precio: P.individual + extraInd },
+  { nombre: "Familiar", precio: P.familiar + extraFam },
 ];
 
 export const PRODUCTOS: Product[] = [
@@ -41,10 +41,10 @@ export const PRODUCTOS: Product[] = [
     imagen: "/ilustraciones/promo-2x1.svg",
     imagenDestacada: "/ilustraciones/promo-2x1-solo.svg",
     tamanos: [
-      { nombre: "2 Medianas", precio: P.mediana },
+      { nombre: "2 Individuales", precio: P.individual },
       { nombre: "2 Familiares", precio: P.familiar },
     ],
-    precioAntes: P.mediana * 2,
+    precioAntes: P.individual * 2,
     etiqueta: "Imperdible",
   },
   {
@@ -67,7 +67,7 @@ export const PRODUCTOS: Product[] = [
     imagen: "/img/pigza-tocina.jpg",
     fotoReal: true,
     tamanos: [
-      { nombre: "Mediana", precio: 10990 },
+      { nombre: "Individual", precio: 6490 },
       { nombre: "Familiar", precio: 14990 },
     ],
     etiqueta: "La regalona",
@@ -80,7 +80,7 @@ export const PRODUCTOS: Product[] = [
     imagen: "/img/instagram/DefYchLTlXF.jpg",
     fotoReal: true,
     tamanos: [
-      { nombre: "Mediana", precio: 9990 },
+      { nombre: "Individual", precio: 5990 },
       { nombre: "Familiar", precio: 12990 },
     ],
     etiqueta: "Favorita",
@@ -92,7 +92,7 @@ export const PRODUCTOS: Product[] = [
     descripcion: "Mozzarella, champiñones salteados, choricillo y cebolla caramelizada.",
     imagen: "/ilustraciones/pigza-choriza.svg",
     tamanos: [
-      { nombre: "Mediana", precio: 10490 },
+      { nombre: "Individual", precio: 6290 },
       { nombre: "Familiar", precio: 13990 },
     ],
   },
@@ -105,7 +105,7 @@ export const PRODUCTOS: Product[] = [
     descripcion: "Salsa de tomate y mozzarella + hasta 4 ingredientes a tu gusto.",
     imagen: "/ilustraciones/arma-tu-pigza.svg",
     armable: { max: 4 },
-    tamanos: tres(1000),
+    tamanos: tamanos(1000),
     etiqueta: "Tú eliges",
   },
 
@@ -116,7 +116,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Napolitana",
     descripcion: "Salsa de tomate, mozzarella, jamón, tomate, aceitunas y orégano.",
     imagen: "/ilustraciones/napolitana.svg",
-    tamanos: tres(),
+    tamanos: tamanos(),
   },
   {
     id: "hawaiana",
@@ -124,7 +124,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Hawaiana",
     descripcion: "Salsa de tomate, mozzarella, jamón y piña.",
     imagen: "/ilustraciones/hawaiana.svg",
-    tamanos: tres(),
+    tamanos: tamanos(),
   },
   {
     id: "carnivora",
@@ -132,7 +132,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Carnívora",
     descripcion: "Mozzarella, jamón, pepperoni, choricillo y pollo.",
     imagen: "/ilustraciones/carnivora.svg",
-    tamanos: tres(1500),
+    tamanos: tamanos(500, 1500),
   },
   {
     id: "jamon-queso",
@@ -140,7 +140,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Jamón Queso",
     descripcion: "La de siempre: salsa de tomate, mozzarella y jamón.",
     imagen: "/ilustraciones/jamon-queso.svg",
-    tamanos: tres(),
+    tamanos: tamanos(),
   },
 
   // ---------- VEGGIE ----------
@@ -150,10 +150,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Vegetariana",
     descripcion: "Mozzarella, champiñón, pimentón, choclo, aceitunas y cebolla morada.",
     imagen: "/ilustraciones/vegetariana.svg",
-    tamanos: [
-      { nombre: "Mediana", precio: P.mediana + 500 },
-      { nombre: "Familiar", precio: P.familiar + 500 },
-    ],
+    tamanos: tamanos(500),
   },
   {
     id: "vegan-pigza",
@@ -161,10 +158,7 @@ export const PRODUCTOS: Product[] = [
     nombre: "Vegan Pigza",
     descripcion: "100% vegetal: queso vegano, champiñón, pimentón, tomate y aceitunas.",
     imagen: "/ilustraciones/vegan-pigza.svg",
-    tamanos: [
-      { nombre: "Mediana", precio: P.mediana + 1500 },
-      { nombre: "Familiar", precio: P.familiar + 1500 },
-    ],
+    tamanos: tamanos(1000, 1500),
     etiqueta: "Vegana",
   },
 

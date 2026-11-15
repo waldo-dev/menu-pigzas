@@ -28,7 +28,7 @@ export function BuildYourOwn({ product: p }: { product: Product }) {
             <li key={g} className="rounded-full border-2 border-line px-3 py-1 text-sm font-bold">{g}</li>
           ))}
         </ul>
-        <div className="mt-6 grid grid-cols-3 gap-2">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:max-w-sm">
           {p.tamanos.map((t) => (
             <div key={t.nombre} className="rounded-2xl bg-cream px-3 py-2 text-center">
               <span className="block text-xs font-bold text-muted">{t.nombre}</span>
