@@ -1,0 +1,192 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import clsx from "clsx";
+import { Bike, Minus, Plus, Store, Trash2 } from "lucide-react";
+import { site } from "@/config/site";
+import { productoPorId } from "@/data/menu";
+import { clp } from "@/lib/format";
+import { buildOrderMessage, deliveryInfo, lineTotal, waLink } from "@/lib/whatsapp";
+import type { CustomerData } from "@/types/menu";
+import { useStore } from "@/components/store/StoreProvider";
+import { Sheet } from "@/components/ui/Sheet";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
+
+const CUSTOMER_KEY = "pigzas_cliente_v1";
+const EMPTY: CustomerData = { tipo: "delivery", nombre: "", telefono: "", direccion: "", comuna: site.comunasDespacho[0], pago: site.mediosPago[0], comentario: "" };
+
+export function CartDrawer() {
+  const { items, subtotal, changeQty, remove, cartOpen, setCartOpen } = useStore();
+  // El formulario solo se muestra con productos en el carrito (que se cargan después de hidratar),
+  // así que leer los datos guardados en el inicializador no produce diferencias con el HTML del servidor.
+  const [data, setData] = useState<CustomerData>(() => {
+    if (typeof window === "undefined") return EMPTY;
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) ?? "null");
+      return saved ? { ...EMPTY, ...saved, comentario: "" } : EMPTY;
+    } catch {
+      return EMPTY;
+    }
+  });
+  const [sent, setSent] = useState(false);
+
+  const set = <K extends keyof CustomerData>(k: K, v: CustomerData[K]) => setData((d) => ({ ...d, [k]: v }));
+  const del = deliveryInfo(data.tipo);
+  const isDel = data.tipo === "delivery";
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!items.length) return;
+    try {
+      const { nombre, telefono, direccion, comuna, tipo, pago } = data;
+      localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ nombre, telefono, direccion, comuna, tipo, pago }));
+    } catch {
+      /* noop */
+    }
+    window.open(waLink(buildOrderMessage(items, data)), "_blank", "noopener");
+    setSent(true);
+  };
+
+  const field = "mt-1.5 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 outline-none transition focus:border-pig";
+
+  return (
+    <Sheet open={cartOpen} onClose={() => { setCartOpen(false); setSent(false); }} label="Tu pedido" variant="side">
+      <div className="border-b border-line px-6 pt-5 pb-4">
+        <h2 className="text-3xl font-extrabold">Tu pedido 🐷</h2>
+        <p className="text-sm text-muted">{items.length ? `${items.reduce((s, i) => s + i.qty, 0)} productos` : "Aún no agregas nada"}</p>
+      </div>
+
+      {!items.length ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+          <Image src="/logo.png" alt="" width={160} height={133} className="w-36 animate-float" />
+          <p className="text-lg font-bold">¡El cerdito tiene hambre!</p>
+          <p className="text-muted">Agrega tus Pigzas favoritas y envíanos el pedido por WhatsApp.</p>
+          <a href="#menu" onClick={() => setCartOpen(false)} className="rounded-full bg-red px-6 py-3 font-extrabold text-white">
+            Ver el menú
+          </a>
+        </div>
+      ) : (
+        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-4">
+            <ul className="divide-y divide-dashed divide-line">
+              {items.map((i) => {
+                const p = productoPorId.get(i.productId);
+                if (!p) return null;
+                return (
+                  <li key={i.key} className="flex gap-3 py-4">
+                    <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-pig-soft">
+                      <Image src={p.imagen} alt="" fill sizes="64px" className="object-cover" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex justify-between gap-2">
+                        <b className="leading-tight">{p.nombre}</b>
+                        <b className="shrink-0">{clp(lineTotal(i))}</b>
+                      </div>
+                      <p className="truncate text-sm text-muted">
+                        {p.tamanos.length > 1 && p.tamanos[i.sizeIndex].nombre}
+                        {i.note && ` · ${i.note}`}
+                      </p>
+                      <div className="mt-2 flex items-center gap-2">
+                        <div className="flex items-center gap-1 rounded-full bg-cream p-0.5">
+                          <button type="button" onClick={() => changeQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-white shadow-sm" aria-label={`Quitar uno de ${p.nombre}`}>
+                            <Minus className="size-3.5" />
+                          </button>
+                          <span className="w-6 text-center font-extrabold">{i.qty}</span>
+                          <button type="button" onClick={() => changeQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-white shadow-sm" aria-label={`Agregar uno de ${p.nombre}`}>
+                            <Plus className="size-3.5" />
+                          </button>
+                        </div>
+                        <button type="button" onClick={() => remove(i.key)} className="ml-auto grid size-8 place-items-center rounded-full text-muted hover:bg-red/10 hover:text-red" aria-label={`Eliminar ${p.nombre}`}>
+                          <Trash2 className="size-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <fieldset className="mt-4">
+              <legend className="mb-2 font-display text-xl font-extrabold">¿Cómo lo quieres?</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {([
+                  { v: "delivery", label: "Despacho", Icon: Bike },
+                  { v: "retiro", label: "Retiro", Icon: Store },
+                ] as const).map(({ v, label, Icon }) => (
+                  <label
+                    key={v}
+                    className={clsx(
+                      "flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 py-3 font-bold transition",
+                      data.tipo === v ? "border-red bg-red/5 text-red" : "border-line",
+                    )}
+                  >
+                    <input type="radio" name="tipo" value={v} checked={data.tipo === v} onChange={() => set("tipo", v)} className="sr-only" />
+                    <Icon className="size-5" /> {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="mt-4 grid gap-3">
+              <label className="text-sm font-bold">
+                Nombre *
+                <input required autoComplete="name" value={data.nombre} onChange={(e) => set("nombre", e.target.value)} className={field} />
+              </label>
+              <label className="text-sm font-bold">
+                Teléfono *
+                <input required type="tel" autoComplete="tel" placeholder="+56 9 …" value={data.telefono} onChange={(e) => set("telefono", e.target.value)} className={field} />
+              </label>
+              {isDel && (
+                <>
+                  <label className="text-sm font-bold">
+                    Dirección *
+                    <input required autoComplete="street-address" placeholder="Calle, número, depto" value={data.direccion} onChange={(e) => set("direccion", e.target.value)} className={field} />
+                  </label>
+                  <label className="text-sm font-bold">
+                    Comuna *
+                    <select required value={data.comuna} onChange={(e) => set("comuna", e.target.value)} className={field}>
+                      {site.comunasDespacho.map((c) => (
+                        <option key={c}>{c}</option>
+                      ))}
+                    </select>
+                  </label>
+                </>
+              )}
+              {!isDel && <p className="rounded-2xl bg-cream p-3 text-sm">Retiras en <b>{site.direccion.calle}, {site.direccion.comuna}</b>. Te avisamos por WhatsApp cuando esté lista.</p>}
+              <label className="text-sm font-bold">
+                Medio de pago
+                <select value={data.pago} onChange={(e) => set("pago", e.target.value)} className={field}>
+                  {site.mediosPago.map((m) => (
+                    <option key={m}>{m}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-sm font-bold">
+                Comentarios
+                <textarea rows={2} placeholder="Ej: tocar el timbre, sin cebolla…" value={data.comentario} onChange={(e) => set("comentario", e.target.value)} className={field} />
+              </label>
+            </div>
+          </div>
+
+          <div className="border-t border-line bg-white px-6 pt-4 pb-5">
+            <div className="space-y-1 text-sm">
+              <p className="flex justify-between"><span>Subtotal</span><span>{clp(subtotal)}</span></p>
+              {isDel && <p className="flex justify-between"><span>Despacho</span><span>{del.label}</span></p>}
+              <p className="flex justify-between pt-1 font-display text-2xl font-extrabold">
+                <span>Total</span>
+                <span>{clp(subtotal + del.costo)}{del.pendiente && <small className="ml-1 font-sans text-xs text-muted">+ despacho</small>}</span>
+              </p>
+            </div>
+            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa py-4 text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition active:translate-y-1 active:shadow-none">
+              <WhatsAppIcon className="size-6" /> Enviar pedido por WhatsApp
+            </button>
+            <p className={clsx("mt-2 text-center text-xs", sent ? "font-bold text-wa-dark" : "text-muted")}>
+              {sent ? "¡Listo! Revisa WhatsApp y presiona enviar 🐷" : "Te confirmamos el pedido y el tiempo de entrega por WhatsApp."}
+            </p>
+          </div>
+        </form>
+      )}
+    </Sheet>
+  );
+}
