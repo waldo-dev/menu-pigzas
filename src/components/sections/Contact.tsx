@@ -8,10 +8,12 @@ export function Contact() {
   return (
     <section id="contacto" className="scroll-mt-[72px] bg-cream pb-20" aria-labelledby="contacto-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="overflow-hidden rounded-[2rem] bg-white shadow-card lg:grid lg:grid-cols-[1fr_1.1fr]">
+        <div data-reveal className="overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-black/[0.04] lg:grid lg:grid-cols-[1fr_1.1fr]">
           <div className="p-6 sm:p-10">
-            <p className="font-bold tracking-widest text-brand uppercase">Contacto</p>
-            <h2 id="contacto-title" className="mt-2 text-4xl font-extrabold">Estamos en Puente Alto</h2>
+            <p className="eyebrow">Contacto</p>
+            <h2 id="contacto-title" className="mt-3 text-[2.4rem] font-extrabold sm:text-5xl">
+              Estamos en <span className="text-brand">Puente Alto</span>
+            </h2>
             <div className="mt-4">
               <StatusBadge />
             </div>

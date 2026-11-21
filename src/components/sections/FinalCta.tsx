@@ -1,29 +1,49 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { FotoViva } from "@/components/motion/FotoViva";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { fotoHero } from "@/data/menu";
 import { waLink } from "@/lib/whatsapp";
 
+/** Cierre de la página: la foto viva de la portada a todo el ancho, con el llamado a pedir encima. */
 export function FinalCta() {
   return (
-    <section className="bg-cream pb-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] bg-cheese px-6 py-12 text-center sm:px-12">
-          <Image src="/ilustraciones/deco-pepperoni.svg" alt="" width={80} height={80} aria-hidden className="absolute top-6 left-6 w-14 animate-drift" />
-          <Image src="/ilustraciones/deco-champinon.svg" alt="" width={80} height={80} aria-hidden className="absolute right-8 bottom-6 w-14 animate-drift [animation-delay:-3s]" />
-          <Image src="/logo.png" alt="" width={180} height={150} className="mx-auto w-32 animate-float" />
-          <h2 className="mt-4 text-4xl font-black text-balance sm:text-5xl">¿Se te antojó? 🤤</h2>
-          <p className="mx-auto mt-3 max-w-md text-lg font-semibold text-ink/75">Arma tu pedido en un minuto o escríbenos directo. ¡Te esperamos!</p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="#menu" className="rounded-full bg-ink px-7 py-4 text-lg font-extrabold text-white transition hover:-translate-y-0.5">
-              Armar mi pedido
-            </a>
-            <a
-              href={waLink("¡Hola Pigzas! 🐷 Quiero hacer un pedido")}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-wa px-7 py-4 text-lg font-extrabold text-white transition hover:-translate-y-0.5"
-            >
-              <WhatsAppIcon className="size-6" /> WhatsApp
-            </a>
+    <section className="bg-cream px-4 pb-20 sm:px-6" aria-labelledby="cta-title">
+      <div
+        data-reveal="zoom"
+        className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.25rem] bg-coal text-white shadow-pop"
+      >
+        <div className="absolute inset-0 -z-10">
+          <FotoViva id="hero" src={fotoHero ?? "/img/productos/hero.jpg"} alt="" sizes="(min-width: 1152px) 1152px, 100vw" />
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-coal via-coal/85 to-coal/10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-coal/80 via-transparent to-transparent md:hidden" />
+
+        <div className="grid min-h-[26rem] items-center px-6 py-14 sm:px-12 md:min-h-[30rem] md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <Image src="/logo.png" alt="" width={180} height={150} className="w-24 drop-shadow-[0_10px_18px_rgb(0_0_0/0.5)] sm:w-28" />
+            <h2 id="cta-title" className="mt-5 text-5xl font-black text-balance sm:text-6xl">
+              ¿Se te <span className="text-cheese">antojó</span>?
+            </h2>
+            <p className="mt-4 max-w-md text-lg text-pretty text-cream/80">
+              Arma tu pedido en un minuto o escríbenos directo. Salen calentitas del horno a la piedra.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#menu"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-cheese px-7 py-4 text-lg font-extrabold text-ink shadow-[0_6px_0_#c98f00] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none"
+              >
+                Armar mi pedido <ArrowRight className="size-5 transition group-hover:translate-x-1" />
+              </a>
+              <a
+                href={waLink("¡Hola Pigzas! 🐷 Quiero hacer un pedido")}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/25 bg-white/5 px-7 py-4 text-lg font-extrabold backdrop-blur transition hover:border-wa hover:bg-wa"
+              >
+                <WhatsAppIcon className="size-6" /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </div>

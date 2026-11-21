@@ -2,6 +2,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Ticker } from "@/components/sections/Ticker";
+import { Anatomia } from "@/components/sections/Anatomia";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { Promos } from "@/components/sections/Promos";
 import { HowToOrder } from "@/components/sections/HowToOrder";
@@ -14,6 +15,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { ProductSheet } from "@/components/menu/ProductSheet";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingActions } from "@/components/cart/FloatingActions";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 
 export default function Home() {
   return (
@@ -22,6 +24,7 @@ export default function Home() {
       <main>
         <Hero />
         <Ticker />
+        <Anatomia />
         <Promos />
         <TrustBar />
         <MenuSection />
@@ -36,6 +39,7 @@ export default function Home() {
       <ProductSheet />
       <CartDrawer />
       <FloatingActions />
+      <RevealObserver />
     </>
   );
 }

@@ -38,7 +38,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="shrink-0" aria-label="Pigzas Pizzería, inicio">
+        <Link href="/" className="shrink-0 transition hover:-rotate-3 hover:scale-105" aria-label="Pigzas Pizzería, inicio">
           <Image src="/logo.png" alt="Pigzas Pizzería" width={72} height={60} loading="eager" className="h-[52px] w-auto" />
         </Link>
 
@@ -63,7 +63,7 @@ export function Header() {
           <button
             onClick={() => setCartOpen(true)}
             className="relative grid size-12 place-items-center rounded-full bg-ink text-white transition hover:scale-105 active:scale-95"
-            aria-label={`Abrir pedido (${count} productos)`}
+            aria-label={`Abrir pedido (${count} ${count === 1 ? "producto" : "productos"})`}
           >
             <ShoppingBag className="size-5" key={lastAdded?.n} />
             {count > 0 && (
@@ -77,7 +77,7 @@ export function Header() {
           </button>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid size-12 place-items-center rounded-full text-ink lg:hidden"
+            className="grid size-12 place-items-center rounded-full text-ink transition hover:bg-ink/5 active:scale-90 lg:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
           >
@@ -90,7 +90,7 @@ export function Header() {
       <div inert={!open} className={clsx("overflow-hidden border-t border-line bg-cream transition-[max-height] duration-300 lg:hidden", open ? "max-h-96" : "max-h-0 border-transparent")}>
         <nav className="mx-auto flex max-w-6xl flex-col px-4 py-2" aria-label="Móvil">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-line py-3.5 text-lg font-bold last:border-0">
+            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-line py-3.5 text-lg font-bold transition last:border-0 hover:text-brand active:text-brand">
               {n.label}
             </a>
           ))}

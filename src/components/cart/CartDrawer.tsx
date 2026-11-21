@@ -48,13 +48,15 @@ export function CartDrawer() {
     setSent(true);
   };
 
-  const field = "mt-1.5 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base outline-none transition focus:border-pig";
+  const n = items.reduce((s, i) => s + i.qty, 0);
+  const field = "mt-1.5 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base outline-none transition placeholder:text-muted/70 hover:border-pig/60 focus:border-brand focus:ring-4 focus:ring-brand/10";
+  const select = `${field} select-chevron pr-11`;
 
   return (
     <Sheet open={cartOpen} onClose={() => { setCartOpen(false); setSent(false); }} label="Tu pedido" variant="side">
       <div className="border-b border-line px-6 pt-5 pb-4">
         <h2 className="text-3xl font-extrabold">Tu pedido 🐷</h2>
-        <p className="text-sm text-muted">{items.length ? `${items.reduce((s, i) => s + i.qty, 0)} productos` : "Aún no agregas nada"}</p>
+        <p className="text-sm text-muted">{items.length ? `${n} ${n === 1 ? "producto" : "productos"}` : "Aún no agregas nada"}</p>
       </div>
 
       {!items.length ? (
@@ -62,7 +64,7 @@ export function CartDrawer() {
           <Image src="/logo.png" alt="" width={160} height={133} className="w-36 animate-float" />
           <p className="text-lg font-bold">¡El cerdito tiene hambre!</p>
           <p className="text-muted">Agrega tus Pigzas favoritas y envíanos el pedido por WhatsApp.</p>
-          <a href="#menu" onClick={() => setCartOpen(false)} className="rounded-full bg-brand px-6 py-3 font-extrabold text-white">
+          <a href="#menu" onClick={() => setCartOpen(false)} className="rounded-full bg-brand px-6 py-3 font-extrabold text-white shadow-[0_4px_0_var(--color-brand-dark)] transition hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-1 active:shadow-none">
             Ver el menú
           </a>
         </div>
@@ -89,15 +91,15 @@ export function CartDrawer() {
                       </p>
                       <div className="mt-2 flex items-center gap-2">
                         <div className="flex items-center gap-1 rounded-full bg-cream p-0.5">
-                          <button type="button" onClick={() => changeQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-white shadow-sm" aria-label={`Quitar uno de ${p.nombre}`}>
+                          <button type="button" onClick={() => changeQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-white text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white active:scale-90" aria-label={`Quitar uno de ${p.nombre}`}>
                             <Minus className="size-3.5" />
                           </button>
                           <span className="w-6 text-center font-extrabold">{i.qty}</span>
-                          <button type="button" onClick={() => changeQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-white shadow-sm" aria-label={`Agregar uno de ${p.nombre}`}>
+                          <button type="button" onClick={() => changeQty(i.key, 1)} className="grid size-8 place-items-center rounded-full bg-white text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white active:scale-90" aria-label={`Agregar uno de ${p.nombre}`}>
                             <Plus className="size-3.5" />
                           </button>
                         </div>
-                        <button type="button" onClick={() => remove(i.key)} className="ml-auto grid size-8 place-items-center rounded-full text-muted hover:bg-brand/10 hover:text-brand" aria-label={`Eliminar ${p.nombre}`}>
+                        <button type="button" onClick={() => remove(i.key)} className="ml-auto grid size-9 place-items-center rounded-full text-muted transition hover:bg-red/10 hover:text-red active:scale-90" aria-label={`Eliminar ${p.nombre}`}>
                           <Trash2 className="size-4" />
                         </button>
                       </div>
@@ -118,7 +120,7 @@ export function CartDrawer() {
                     key={v}
                     className={clsx(
                       "flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 py-3 font-bold transition",
-                      data.tipo === v ? "border-brand bg-brand/5 text-brand" : "border-line",
+                      data.tipo === v ? "border-brand bg-brand/5 text-brand" : "border-line hover:border-pig hover:bg-cream/60",
                     )}
                   >
                     <input type="radio" name="tipo" value={v} checked={data.tipo === v} onChange={() => set("tipo", v)} className="sr-only" />
@@ -145,7 +147,7 @@ export function CartDrawer() {
                   </label>
                   <label className="text-sm font-bold">
                     Comuna *
-                    <select required value={data.comuna} onChange={(e) => set("comuna", e.target.value)} className={field}>
+                    <select required value={data.comuna} onChange={(e) => set("comuna", e.target.value)} className={select}>
                       {site.comunasDespacho.map((c) => (
                         <option key={c}>{c}</option>
                       ))}
@@ -156,7 +158,7 @@ export function CartDrawer() {
               {!isDel && <p className="rounded-2xl bg-cream p-3 text-sm">Retiras en <b>{site.direccion.calle}, {site.direccion.comuna}</b>. Te avisamos por WhatsApp cuando esté lista.</p>}
               <label className="text-sm font-bold">
                 Medio de pago
-                <select value={data.pago} onChange={(e) => set("pago", e.target.value)} className={field}>
+                <select value={data.pago} onChange={(e) => set("pago", e.target.value)} className={select}>
                   {site.mediosPago.map((m) => (
                     <option key={m}>{m}</option>
                   ))}
@@ -178,7 +180,7 @@ export function CartDrawer() {
                 <span>{clp(subtotal + del.costo)}{del.pendiente && <small className="ml-1 font-sans text-xs text-muted">+ despacho</small>}</span>
               </p>
             </div>
-            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa px-3 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition active:translate-y-1 active:shadow-none">
+            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa px-3 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-1 active:shadow-none">
               <WhatsAppIcon className="size-6 shrink-0" /> Enviar pedido por WhatsApp
             </button>
             <p className={clsx("mt-2 text-center text-xs", sent ? "font-bold text-wa-dark" : "text-muted")}>

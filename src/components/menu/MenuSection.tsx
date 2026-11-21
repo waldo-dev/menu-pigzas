@@ -92,11 +92,15 @@ export function MenuSection() {
   return (
     <section id="menu" className="scroll-mt-[72px] bg-cream pt-20 pb-16" aria-labelledby="menu-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center font-bold tracking-widest text-brand uppercase">Nuestra carta</p>
-        <h2 id="menu-title" className="mt-2 text-center text-4xl font-extrabold sm:text-5xl">
-          Elige tu Pigza 🍕
-        </h2>
-        <p className="mx-auto mt-3 max-w-lg text-center text-muted">Toca cualquier producto para elegir tamaño, ingredientes y agregarlo a tu pedido.</p>
+        <div data-reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">Nuestra carta</p>
+            <h2 id="menu-title" className="mt-3 text-[2.6rem] font-extrabold sm:text-6xl">
+              Elige tu <span className="text-brand">Pigza</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-muted md:text-right">Toca cualquier producto para elegir tamaño, ingredientes y agregarlo a tu pedido.</p>
+        </div>
       </div>
 
       {/* Barra de categorías: pegajosa, de lado a lado */}
@@ -125,7 +129,7 @@ export function MenuSection() {
                   onClick={() => goTo(cat.id)}
                   className={clsx(
                     "shrink-0 rounded-full border-2 px-4 py-2 font-bold whitespace-nowrap transition",
-                    active === cat.id ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-pig",
+                    active === cat.id ? "border-ink bg-ink text-white shadow-md" : "border-line bg-white hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand",
                   )}
                 >
                   <span aria-hidden>{cat.icono}</span> {cat.nombre}
@@ -138,14 +142,14 @@ export function MenuSection() {
             <button
               onClick={() => scrollTabs(-1)}
               aria-label="Categorías anteriores"
-              className={clsx("absolute top-1/2 -left-1 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white shadow-lg transition md:grid", edges.prev ? "opacity-100" : "pointer-events-none opacity-0")}
+              className={clsx("absolute top-1/2 -left-1 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white shadow-lg transition hover:scale-110 hover:bg-brand md:grid", edges.prev ? "opacity-100" : "pointer-events-none opacity-0")}
             >
               <ChevronLeft className="size-5" />
             </button>
             <button
               onClick={() => scrollTabs(1)}
               aria-label="Más categorías"
-              className={clsx("absolute top-1/2 -right-1 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white shadow-lg transition md:grid", edges.next ? "opacity-100" : "pointer-events-none opacity-0")}
+              className={clsx("absolute top-1/2 -right-1 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white shadow-lg transition hover:scale-110 hover:bg-brand md:grid", edges.next ? "opacity-100" : "pointer-events-none opacity-0")}
             >
               <ChevronRight className="size-5" />
             </button>
@@ -172,21 +176,28 @@ export function MenuSection() {
 
       <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
         {groups.map(({ cat, items }) => (
-          <div key={cat.id} id={`cat-${cat.id}`} className="mb-14 last:mb-0">
-            <div className="mb-5 flex items-end justify-between gap-4">
-              <div>
-                <h3 className="text-3xl font-extrabold">
-                  <span aria-hidden>{cat.icono}</span> {cat.nombre}
-                </h3>
-                {cat.descripcion && <p className="mt-1 text-muted">{cat.descripcion}</p>}
+          <div key={cat.id} id={`cat-${cat.id}`} className="mb-16 scroll-mt-40 last:mb-0">
+            <div data-reveal className="mb-6 flex items-center gap-4">
+              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-2xl shadow-card ring-1 ring-black/[0.04]">
+                {cat.icono}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[1.75rem] leading-none font-extrabold sm:text-3xl">{cat.nombre}</h3>
+                {cat.descripcion && <p className="mt-1 text-sm text-muted sm:text-base">{cat.descripcion}</p>}
               </div>
+              <span aria-hidden className="ml-2 hidden h-px flex-1 bg-gradient-to-r from-line to-transparent sm:block" />
+              {cat.id !== "arma" && (
+                <span className="hidden shrink-0 rounded-full bg-white px-3 py-1 text-sm font-bold text-muted ring-1 ring-line sm:inline">
+                  {items.length} {items.length === 1 ? "opción" : "opciones"}
+                </span>
+              )}
             </div>
             {cat.id === "arma" && items.length === 1 ? (
               <BuildYourOwn product={items[0]} />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-                {items.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+              <div className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                {items.map((p, i) => (
+                  <ProductCard key={p.id} product={p} index={i} />
                 ))}
               </div>
             )}

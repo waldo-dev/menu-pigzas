@@ -13,11 +13,11 @@ export function Community() {
   return (
     <section id="comunidad" className="scroll-mt-[72px] bg-cream py-20" aria-labelledby="comunidad-title">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-bold tracking-widest text-brand uppercase">Nuestra trayectoria</p>
-            <h2 id="comunidad-title" className="mt-2 max-w-xl text-4xl font-extrabold sm:text-5xl">
-              Más de 5 años compartiendo Pigzas 💜
+            <p className="eyebrow">Nuestra trayectoria</p>
+            <h2 id="comunidad-title" className="mt-3 max-w-xl text-[2.6rem] font-extrabold sm:text-5xl">
+              Más de 5 años compartiendo <span className="text-brand">Pigzas</span>
             </h2>
             <p className="mt-4 max-w-xl text-lg text-muted">
               Hemos sido parte de más de 200 eventos y vendido más de 1.000 pigzas.
@@ -44,13 +44,13 @@ export function Community() {
           </div>
         </div>
 
-        <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-3xl bg-white p-5 text-center shadow-card">
+        <dl className="mt-10 grid grid-cols-3 divide-x divide-line rounded-[1.75rem] bg-white py-6 shadow-card ring-1 ring-black/[0.04] sm:py-8">
+          {stats.map((s, i) => (
+            <div key={s.label} data-reveal style={{ "--d": `${i * 110}ms` } as React.CSSProperties} className="px-2 text-center sm:px-6">
               <dt className="sr-only">{s.label}</dt>
               <dd>
-                <span className="block font-display text-4xl font-black text-brand sm:text-5xl">{s.n}</span>
-                <span className="text-sm font-semibold text-muted">{s.label}</span>
+                <span className="text-brand-gradient block font-display text-[2.1rem] leading-none font-black sm:text-6xl">{s.n}</span>
+                <span className="mt-2 block text-xs leading-snug font-bold text-muted sm:text-sm">{s.label}</span>
               </dd>
             </div>
           ))}
@@ -58,7 +58,7 @@ export function Community() {
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {INSTAGRAM_POSTS.map((p, i) => (
-            <li key={p.code} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+            <li key={p.code} data-reveal="zoom" style={{ "--d": `${(i % 4) * 70}ms` } as React.CSSProperties} className={i === 0 ? "col-span-2 row-span-2" : ""}>
               <a
                 href={`https://www.instagram.com/p/${p.code}/`}
                 target="_blank"

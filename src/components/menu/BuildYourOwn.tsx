@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FotoViva } from "@/components/motion/FotoViva";
 import { ArrowRight } from "lucide-react";
 import { INGREDIENTES } from "@/data/menu";
 import { clp } from "@/lib/format";
@@ -12,11 +12,12 @@ export function BuildYourOwn({ product: p }: { product: Product }) {
   const { openProduct } = useStore();
   return (
     <button
+      data-reveal
       onClick={() => openProduct(p.id)}
       className="group grid w-full overflow-hidden rounded-[2rem] bg-white text-left shadow-card ring-1 ring-black/[0.03] transition hover:-translate-y-1 hover:shadow-pop md:grid-cols-[0.9fr_1.1fr]"
     >
       <div className="relative aspect-[4/3] bg-pig-soft md:aspect-auto md:min-h-80">
-        <Image src={p.imagen} alt={p.nombre} fill sizes="(min-width:768px) 480px, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        <FotoViva id={p.id} src={p.imagen} alt={p.nombre} sizes="(min-width:768px) 480px, 100vw" className="transition duration-500 group-hover:scale-105" />
         {p.etiqueta && <span className="absolute top-4 left-4 rounded-full bg-cheese px-3 py-1 text-sm font-extrabold shadow">{p.etiqueta}</span>}
       </div>
       <div className="flex flex-col p-6 sm:p-8">

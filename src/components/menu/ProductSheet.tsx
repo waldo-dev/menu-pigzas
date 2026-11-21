@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FotoViva } from "@/components/motion/FotoViva";
 import { useState } from "react";
 import clsx from "clsx";
 import { Check, Minus, Plus } from "lucide-react";
@@ -55,7 +55,7 @@ function ProductForm({ product: p }: { product: Product }) {
           {p.categoria === "promos" && !p.tieneFoto ? (
             <PromoArt product={p} size="lg" className="absolute inset-0" />
           ) : (
-            <Image src={p.imagen} alt={p.nombre} fill sizes="520px" className="object-cover" />
+            <FotoViva id={p.id} src={p.imagen} alt={p.nombre} sizes="520px" />
           )}
           {p.imagenReferencial && (
             <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur">
@@ -144,7 +144,7 @@ function ProductForm({ product: p }: { product: Product }) {
               onChange={(e) => setNote(e.target.value)}
               maxLength={120}
               placeholder="Ej: sin aceitunas, bien cocida, sabor de bebida…"
-              className="mt-2 w-full rounded-2xl border-2 border-line px-4 py-3 outline-none focus:border-pig"
+              className="mt-2 w-full rounded-2xl border-2 border-line px-4 py-3 outline-none transition placeholder:text-muted/70 hover:border-pig/60 focus:border-brand focus:ring-4 focus:ring-brand/10"
             />
           </label>
         </div>
@@ -152,18 +152,18 @@ function ProductForm({ product: p }: { product: Product }) {
 
       <div className="flex items-center gap-3 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
         <div className="flex shrink-0 items-center gap-1 rounded-full bg-cream p-1">
-          <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Menos">
+          <button onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} className="grid size-10 place-items-center rounded-full bg-white text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white active:scale-90 disabled:pointer-events-none disabled:opacity-35" aria-label="Menos">
             <Minus className="size-4" />
           </button>
           <span className="w-8 text-center text-lg font-extrabold" aria-live="polite">{qty}</span>
-          <button onClick={() => setQty((q) => Math.min(20, q + 1))} className="grid size-10 place-items-center rounded-full bg-white shadow-sm" aria-label="Más">
+          <button onClick={() => setQty((q) => Math.min(20, q + 1))} disabled={qty >= 20} className="grid size-10 place-items-center rounded-full bg-white text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white active:scale-90 disabled:pointer-events-none disabled:opacity-35" aria-label="Más">
             <Plus className="size-4" />
           </button>
         </div>
         <button
           onClick={submit}
           disabled={needsIngr}
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl bg-brand px-3 py-3 text-base sm:flex-row sm:justify-between sm:gap-2 sm:rounded-full sm:px-6 sm:py-3.5 sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl bg-brand px-3 py-3 text-base sm:flex-row sm:justify-between sm:gap-2 sm:rounded-full sm:px-6 sm:py-3.5 sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-brand-dark)] transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_7px_0_#4a025c] active:translate-y-1 active:shadow-none disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-muted/50 disabled:shadow-none"
         >
           {needsIngr ? (
             <span className="w-full text-center text-base">{nPizzas > 1 ? `Faltan ingredientes en ${faltan} pizza${faltan > 1 ? "s" : ""}` : "Elige tus ingredientes"}</span>

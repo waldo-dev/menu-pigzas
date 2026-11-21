@@ -59,7 +59,7 @@ export function FloatingActions() {
       >
         <button
           onClick={() => setCartOpen(true)}
-          className="flex w-full items-center justify-between rounded-2xl bg-brand px-5 py-4 font-extrabold text-white shadow-pop"
+          className="flex w-full items-center justify-between rounded-2xl bg-brand px-5 py-4 font-extrabold text-white shadow-pop transition active:scale-[0.98] active:bg-brand-dark"
         >
           <span className="flex items-center gap-2">
             <span className="relative">

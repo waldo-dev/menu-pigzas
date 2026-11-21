@@ -8,11 +8,11 @@ export function Events() {
   return (
     <section id="eventos" className="scroll-mt-[72px] bg-coal-grain py-20 text-cream" aria-labelledby="eventos-title">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold">
-            <CalendarHeart className="size-4 text-cheese" /> Pigzas Eventos
-          </span>
-          <h2 id="eventos-title" className="mt-4 text-4xl font-extrabold text-white sm:text-5xl">
+        <div data-reveal>
+          <p className="eyebrow eyebrow-dark">
+            <CalendarHeart className="size-4" /> Pigzas Eventos
+          </p>
+          <h2 id="eventos-title" className="mt-3 text-[2.6rem] font-extrabold text-white sm:text-6xl">
             Llevamos las Pigzas <span className="text-cheese">a tu celebración</span>
           </h2>
           <p className="mt-4 max-w-lg text-lg text-cream/75">
@@ -48,7 +48,7 @@ export function Events() {
           </div>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-4 lg:max-w-none">
+        <div data-reveal="zoom" style={{ "--d": "150ms" } as React.CSSProperties} className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-4 lg:max-w-none">
           <div className="relative col-span-2 aspect-[16/10] -rotate-2 overflow-hidden rounded-3xl border-4 border-white shadow-pop">
             <Image src="/img/pigza-tocina.jpg" alt="Pigza Tocina recién horneada" fill sizes="(min-width:1024px) 520px, 90vw" className="object-cover" />
           </div>

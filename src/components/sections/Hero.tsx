@@ -3,29 +3,20 @@ import { ArrowDown, Bike, Camera } from "lucide-react";
 import { site } from "@/config/site";
 import { INSTAGRAM_POSTS } from "@/data/presencia";
 import { fotoHero } from "@/data/menu";
+import { FotoViva } from "@/components/motion/FotoViva";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Burst } from "@/components/ui/Burst";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { waLink } from "@/lib/whatsapp";
 
-const FLOATERS = [
-  { src: "/ilustraciones/deco-pepperoni.svg", cls: "top-[14%] left-[46%] w-12 hidden lg:block" },
-  { src: "/ilustraciones/deco-albahaca.svg", cls: "top-[8%] right-[6%] w-10 [animation-delay:-3s]" },
-  { src: "/ilustraciones/deco-champinon.svg", cls: "bottom-[14%] left-[3%] w-12 [animation-delay:-2s]" },
-  { src: "/ilustraciones/deco-tomate.svg", cls: "top-[30%] left-[1.5%] w-9 [animation-delay:-5s]" },
-  { src: "/ilustraciones/deco-aceituna.svg", cls: "bottom-[10%] left-[48%] w-7 [animation-delay:-1s] hidden md:block" },
-  { src: "/ilustraciones/deco-pimenton.svg", cls: "bottom-[18%] right-[3%] w-8 [animation-delay:-4s] hidden md:block" },
-];
-
 export function Hero() {
   const avatars = INSTAGRAM_POSTS.slice(0, 4);
   return (
     <section id="inicio" className="bg-coal-grain relative isolate overflow-hidden text-cream">
-      {/* ingredientes flotando */}
+      {/* luz ambiente: el mismo morado/cálido de las fotos de producto */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {FLOATERS.map((f) => (
-          <Image key={f.src} src={f.src} alt="" width={60} height={60} className={`absolute animate-drift opacity-90 drop-shadow-lg ${f.cls}`} />
-        ))}
+        <div className="absolute top-1/4 right-[8%] size-[34rem] rounded-full bg-brand/25 blur-[120px]" />
+        <div className="absolute -bottom-40 left-[20%] size-[26rem] rounded-full bg-red/20 blur-[110px]" />
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24">
@@ -92,14 +83,12 @@ export function Hero() {
         {/* foto real */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/3.4] rotate-2 overflow-hidden rounded-[2rem] border-[6px] border-white shadow-pop">
-            <Image
+            <FotoViva
+              id="hero"
               src={fotoHero ?? "/img/instagram/DefYchLTlXF.jpg"}
               alt="Pigza de pepperoni y pimentón horneada a la piedra por Pigzas"
-              fill
-              loading="eager"
-              fetchPriority="high"
+              priority
               sizes="(min-width: 1024px) 520px, 90vw"
-              className="object-cover"
             />
             {!fotoHero && (
               <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">

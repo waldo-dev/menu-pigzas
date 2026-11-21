@@ -85,10 +85,10 @@ export function Sheet({
         <div className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-black/15 sm:hidden" aria-hidden />
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-ink shadow-md transition hover:bg-white"
+          className="group absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-ink hover:text-white active:scale-90"
           aria-label="Cerrar"
         >
-          <X className="size-5" />
+          <X className="size-5 transition duration-300 group-hover:rotate-90" />
         </button>
         {children}
       </div>

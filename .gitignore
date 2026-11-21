@@ -43,3 +43,6 @@ next-env.d.ts
 # python
 __pycache__/
 *.pyc
+
+# videos originales de Google Flow (pesados; se suben solo los cuadros de public/secuencias)
+/media/videos/

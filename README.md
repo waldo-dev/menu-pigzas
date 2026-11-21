@@ -50,6 +50,15 @@ tools/ilustraciones.py generador de ilustraciones
 
 Para pasar más adelante a un CMS o API, basta con que los datos cumplan los tipos de `src/types/menu.ts`.
 
+### Videos animados con scroll (Google Flow / Veo)
+
+La pizza que **se desarma y se vuelve a armar** al hacer scroll es un video fotorrealista de Google Flow
+reproducido cuadro a cuadro (sin 3D). Prompts y pasos en [`docs/prompts-videos.md`](docs/prompts-videos.md):
+
+1. Guarda el clip en `media/videos/pizza-anatomia.mp4` (opcional: `pizza-anatomia.movil.mp4` vertical).
+2. `npm run dev` / `npm run build` / `npm run secuencias` extraen los cuadros a `public/secuencias/` (ffmpeg viene incluido).
+3. Sube a git los cuadros de `public/secuencias/` (los videos de `media/` quedan fuera). La sección aparece sola.
+
 ### Fotos de productos (Google Flow)
 
 Las fotos del menú se generan con **Google Flow** usando los prompts de [`docs/prompts-imagenes.md`](docs/prompts-imagenes.md)

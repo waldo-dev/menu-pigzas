@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "fotos": "node scripts/fotos.mjs",
-    "predev": "node scripts/fotos.mjs",
+    "predev": "node scripts/fotos.mjs && node scripts/secuencias.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/fotos.mjs",
+    "prebuild": "node scripts/fotos.mjs && node scripts/secuencias.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "secuencias": "node scripts/secuencias.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "ffmpeg-static": "^5.3.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
