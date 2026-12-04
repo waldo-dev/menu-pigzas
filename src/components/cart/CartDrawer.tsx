@@ -7,20 +7,22 @@ import { Bike, Minus, Plus, Store, Trash2 } from "lucide-react";
 import { site } from "@/config/site";
 import { productoPorId } from "@/data/menu";
 import { clp } from "@/lib/format";
-import { buildOrderMessage, deliveryInfo, lineTotal, waLink } from "@/lib/whatsapp";
-import type { CustomerData } from "@/types/menu";
+import { buildOrderMessage, deliveryInfo, lineTotal, totalExtrasPendientes, waLink } from "@/lib/whatsapp";
+import { resumenIngredientes } from "@/lib/ingredientes";
+import { CUSTOMER_KEY } from "@/lib/fulfillment";
+import type { CustomerData, Fulfillment } from "@/types/menu";
 import { useStore } from "@/components/store/StoreProvider";
 import { Sheet } from "@/components/ui/Sheet";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
-const CUSTOMER_KEY = "pigzas_cliente_v1";
-const EMPTY: CustomerData = { tipo: "delivery", nombre: "", telefono: "", direccion: "", comuna: site.comunasDespacho[0], pago: site.mediosPago[0], comentario: "" };
+type ContactData = Omit<CustomerData, keyof Fulfillment>;
+const EMPTY: ContactData = { nombre: "", telefono: "", pago: site.mediosPago[0], comentario: "" };
 
 export function CartDrawer() {
-  const { items, subtotal, changeQty, remove, cartOpen, setCartOpen } = useStore();
+  const { items, subtotal, changeQty, remove, cartOpen, setCartOpen, fulfillment, updateFulfillment, saveFulfillment } = useStore();
   // El formulario solo se muestra con productos en el carrito (que se cargan después de hidratar),
   // así que leer los datos guardados en el inicializador no produce diferencias con el HTML del servidor.
-  const [data, setData] = useState<CustomerData>(() => {
+  const [contact, setData] = useState<ContactData>(() => {
     if (typeof window === "undefined") return EMPTY;
     try {
       const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) ?? "null");
@@ -31,20 +33,23 @@ export function CartDrawer() {
   });
   const [sent, setSent] = useState(false);
 
-  const set = <K extends keyof CustomerData>(k: K, v: CustomerData[K]) => setData((d) => ({ ...d, [k]: v }));
+  const set = <K extends keyof ContactData>(k: K, v: ContactData[K]) => setData((d) => ({ ...d, [k]: v }));
+  const data = { ...contact, ...fulfillment };
   const del = deliveryInfo(data.tipo);
+  const extrasPendientes = totalExtrasPendientes(items);
   const isDel = data.tipo === "delivery";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!items.length) return;
+    saveFulfillment(fulfillment);
     try {
       const { nombre, telefono, direccion, comuna, tipo, pago } = data;
       localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ nombre, telefono, direccion, comuna, tipo, pago }));
     } catch {
       /* noop */
     }
-    window.open(waLink(buildOrderMessage(items, data)), "_blank", "noopener");
+    window.open(waLink(buildOrderMessage(items, { ...data, direccion: data.direccion.trim() })), "_blank", "noopener");
     setSent(true);
   };
 
@@ -85,10 +90,11 @@ export function CartDrawer() {
                         <b className="leading-tight">{p.nombre}</b>
                         <b className="shrink-0">{clp(lineTotal(i))}</b>
                       </div>
-                      <p className="truncate text-sm text-muted">
-                        {p.tamanos.length > 1 && p.tamanos[i.sizeIndex].nombre}
-                        {i.note && ` · ${i.note}`}
-                      </p>
+                      {p.tamanos.length > 1 && <p className="text-sm text-muted">{p.tamanos[i.sizeIndex].nombre}</p>}
+                      {resumenIngredientes(i.ingredientesPorPizza ?? []).map((pizza, index) => (
+                        <p key={index} className="text-sm text-muted">{pizza}</p>
+                      ))}
+                      {i.note && <p className="text-sm text-muted">{i.note}</p>}
                       <div className="mt-2 flex items-center gap-2">
                         <div className="flex items-center gap-1 rounded-full bg-cream p-0.5">
                           <button type="button" onClick={() => changeQty(i.key, -1)} className="grid size-8 place-items-center rounded-full bg-white text-ink shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white active:scale-90" aria-label={`Quitar uno de ${p.nombre}`}>
@@ -123,7 +129,7 @@ export function CartDrawer() {
                       data.tipo === v ? "border-brand bg-brand/5 text-brand" : "border-line hover:border-pig hover:bg-cream/60",
                     )}
                   >
-                    <input type="radio" name="tipo" value={v} checked={data.tipo === v} onChange={() => set("tipo", v)} className="sr-only" />
+                    <input type="radio" name="tipo" value={v} checked={data.tipo === v} onChange={() => updateFulfillment({ tipo: v })} className="sr-only" />
                     <Icon className="size-5" /> {label}
                   </label>
                 ))}
@@ -143,11 +149,11 @@ export function CartDrawer() {
                 <>
                   <label className="text-sm font-bold">
                     Dirección *
-                    <input required autoComplete="street-address" placeholder="Calle, número, depto" value={data.direccion} onChange={(e) => set("direccion", e.target.value)} className={field} />
+                    <input required pattern={String.raw`.*\S.*`} autoComplete="street-address" placeholder="Calle, número, depto" value={data.direccion} onChange={(e) => updateFulfillment({ direccion: e.target.value })} className={field} />
                   </label>
                   <label className="text-sm font-bold">
                     Comuna *
-                    <select required value={data.comuna} onChange={(e) => set("comuna", e.target.value)} className={select}>
+                    <select required value={data.comuna} onChange={(e) => updateFulfillment({ comuna: e.target.value })} className={select}>
                       {site.comunasDespacho.map((c) => (
                         <option key={c}>{c}</option>
                       ))}
@@ -175,8 +181,9 @@ export function CartDrawer() {
             <div className="space-y-1 text-sm">
               <p className="flex justify-between"><span>Subtotal</span><span>{clp(subtotal)}</span></p>
               {isDel && <p className="flex justify-between"><span>Despacho</span><span>{del.label}</span></p>}
+              {extrasPendientes > 0 && <p className="flex justify-between gap-2"><span>Ingredientes extra ({extrasPendientes})</span><span>Por confirmar</span></p>}
               <p className="flex justify-between pt-1 font-display text-2xl font-extrabold">
-                <span>Total</span>
+                <span>{extrasPendientes || del.pendiente ? "Total parcial" : "Total"}</span>
                 <span>{clp(subtotal + del.costo)}{del.pendiente && <small className="ml-1 font-sans text-xs text-muted">+ despacho</small>}</span>
               </p>
             </div>

@@ -50,14 +50,30 @@ tools/ilustraciones.py generador de ilustraciones
 
 Para pasar más adelante a un CMS o API, basta con que los datos cumplan los tipos de `src/types/menu.ts`.
 
-### Videos animados con scroll (Google Flow / Veo)
+### Armado interactivo de pizzas
+
+La ficha de las pizzas personalizables muestra una base con capas de ingredientes que se añaden al seleccionarlos.
+Cada pizza de una promoción conserva su propio armado. Los primeros 2 ingredientes están incluidos por pizza.
+Si se define `precioIngredienteExtra` en `src/config/site.ts`, los extras se suman al total. Con `null`, el cliente
+ve que el local debe cotizarlos y WhatsApp recibe la cantidad pendiente.
+El configurador se abre dentro de la carta y las promociones. La base de mozzarella y los doce ingredientes usan recortes WebP
+generados con ImageGen, guardados en `public/img/pizza-builder/`. La vista se identifica como referencial.
+El catálogo usa imágenes estáticas; el movimiento se concentra en la selección y respeta movimiento reducido.
+
+La portada muestra el Combo Pigzas Individual y el 2x1 Familiar con imágenes de `public/img/banners/`.
+La dirección guardada desde la cabecera se reutiliza en el carrito y en el pedido por WhatsApp.
+
+La revisión de pendientes y la propuesta de administrador separado, backend y base de datos están en
+[`docs/revision-proyecto.md`](docs/revision-proyecto.md).
+
+### Secuencia con scroll conservada (fuera del inicio)
 
 La pizza que **se desarma y se vuelve a armar** al hacer scroll es un video fotorrealista de Google Flow
 reproducido cuadro a cuadro (sin 3D). Prompts y pasos en [`docs/prompts-videos.md`](docs/prompts-videos.md):
 
 1. Guarda el clip en `media/videos/pizza-anatomia.mp4` (opcional: `pizza-anatomia.movil.mp4` vertical).
 2. `npm run dev` / `npm run build` / `npm run secuencias` extraen los cuadros a `public/secuencias/` (ffmpeg viene incluido).
-3. Sube a git los cuadros de `public/secuencias/` (los videos de `media/` quedan fuera). La sección aparece sola.
+3. Sube a git los cuadros de `public/secuencias/` (los videos de `media/` quedan fuera). Para volver a mostrarla hay que montar `Anatomia` en la página; ya no forma parte del inicio.
 
 ### Fotos de productos (Google Flow)
 

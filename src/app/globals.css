@@ -4,26 +4,26 @@
    Sistema de diseño Pigzas — colores tomados del logo
    ============================================================ */
 @theme {
-  --color-cream: #fff7ef;
+  --color-cream: #fffaf2;
   --color-cream-2: #fdeee0;
-  --color-ink: #24160f;
+  --color-ink: #241029;
   --color-coal: #1b110d;
   --color-coal-2: #2a1a14;
-  --color-muted: #6f5b55;
-  --color-line: #f0dfd3;
+  --color-muted: #59445e;
+  --color-line: #e9dce9;
   /* morado de marca (afiches de Pigzas) */
-  --color-brand: #9506b8;
-  --color-brand-dark: #6a0384;
-  --color-brand-soft: #f3e3fa;
+  --color-brand: #8500ad;
+  --color-brand-dark: #60027c;
+  --color-brand-soft: #f7e9fc;
   /* rojo del logo */
   --color-red: #d01c2b;
-  --color-cheese: #ffb800;
+  --color-cheese: #ffc124;
   --color-cheese-soft: #fff1c7;
   --color-pig: #f7b5b8;
   --color-pig-soft: #ffe6e8;
   --color-wa: #25d366;
   --color-wa-dark: #128c4a;
-  --color-grape: #5b0a74;
+  --color-grape: #43104f;
 
   --font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
   --font-sans: var(--font-nunito), system-ui, sans-serif;
@@ -108,6 +108,7 @@
 }
 
 @layer utilities {
+  .store-wrap { padding-inline: var(--store-gutter); }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 
@@ -212,4 +213,119 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:root {
+  --store-gutter: 1rem;
+  --store-header-clearance: 7.5rem;
+}
+
+@media (min-width: 640px) {
+  :root { --store-gutter: 1.5rem; }
+}
+
+@media (max-width: 1023px) {
+  .store-header-nav {
+    margin-inline: calc(-1 * var(--store-gutter));
+    flex-basis: calc(100% + 2 * var(--store-gutter));
+    padding-inline: var(--store-gutter);
+  }
+}
+
+.notice-window { container-type: inline-size; }
+.notice-set { min-inline-size: 100cqi; }
+
+.notice-window:hover .notice-track,
+.notice-track[data-paused] { animation-play-state: paused; }
+
+.notice-window:has(:focus-visible) { overflow-x: auto; }
+.notice-window:has(:focus-visible) .notice-track { animation: none; }
+.notice-window:has(:focus-visible) .notice-copy { display: none; }
+
+@media (min-width: 1024px) {
+  :root {
+    --store-gutter: 2rem;
+    --store-header-clearance: 5.25rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root { --store-gutter: 2.5rem; }
+}
+
+.site-anchor,
+.pizza-builder {
+  scroll-margin-top: var(--store-header-clearance);
+}
+
+.pizza-builder :is(button, input, label) {
+  scroll-margin-top: var(--store-header-clearance);
+  scroll-margin-bottom: 5rem;
+}
+
+@media (min-height: 700px) {
+  .pizza-builder-stage {
+    position: sticky;
+    top: var(--store-header-clearance);
+  }
+
+  .pizza-builder :is(button, input, label) {
+    scroll-margin-top: calc(var(--store-header-clearance) + 15rem);
+  }
+}
+
+.pizza-builder-preview {
+  position: relative;
+  flex: none;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  margin: .4rem 0;
+}
+
+@media (max-width: 767px) and (min-height: 700px) {
+  .pizza-builder fieldset :is(button, input, label),
+  .pizza-builder input:not([type="radio"]) {
+    scroll-margin-top: calc(var(--builder-top) + 15rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .pizza-builder-preview { width: min(100%, 25rem, 45dvh); margin: .75rem 0; }
+}
+
+.pizza-builder-preview img { object-fit: contain; }
+.pizza-builder-base { filter: drop-shadow(0 10px 10px rgb(74 40 19 / 29%)); }
+
+.pizza-builder-topping {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: var(--rest-angle);
+  filter: drop-shadow(0 1.5px 1px rgb(67 33 11 / 34%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-dropping] .pizza-builder-topping {
+    animation: ingredient-fall var(--drop-time) linear var(--drop-delay) both;
+  }
+}
+
+@keyframes ingredient-fall {
+  0% {
+    opacity: 0;
+    rotate: calc(var(--rest-angle) + var(--spin));
+    transform: translate(var(--drop-x), var(--drop-y)) scale(1.25);
+    filter: blur(1.8px) drop-shadow(0 8px 5px rgb(67 33 11 / 18%));
+    animation-timing-function: cubic-bezier(.38, .06, .85, .62);
+  }
+  25% { opacity: 1; animation-timing-function: cubic-bezier(.35, .05, .8, .68); }
+  69% {
+    rotate: calc(var(--rest-angle) - 7deg);
+    transform: translate(0, 4%) scale(1.07, .91);
+    filter: drop-shadow(0 1px 1px rgb(67 33 11 / 42%));
+    animation-timing-function: ease-out;
+  }
+  82% { transform: translateY(-12%) scale(.99, 1.02); animation-timing-function: ease-in; }
+  93% { transform: translateY(2%) scale(1.01, .98); }
+  100% { transform: none; }
 }

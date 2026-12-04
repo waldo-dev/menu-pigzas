@@ -34,6 +34,7 @@ export const site = {
 
   /** null = "se confirma por WhatsApp" (no se suma al total). CONFIRMAR */
   costoDelivery: null as number | null,
+  precioIngredienteExtra: null as number | null,
 
   /** Índice 0 = domingo … 6 = sábado. Si cierra pasada medianoche, la hora de cierre es menor. */
   horarioPorDia: [

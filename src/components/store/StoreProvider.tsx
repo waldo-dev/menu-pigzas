@@ -3,13 +3,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { productoPorId } from "@/data/menu";
 import { lineTotal } from "@/lib/whatsapp";
-import type { CartItem } from "@/types/menu";
+import { DEFAULT_FULFILLMENT, FULFILLMENT_KEY, readFulfillment } from "@/lib/fulfillment";
+import type { CartItem, Fulfillment } from "@/types/menu";
 
 const STORAGE_KEY = "pigzas_cart_v3"; // v3: menú con promos reales de los afiches
 
 type Action =
   | { type: "hydrate"; items: CartItem[] }
-  | { type: "add"; productId: string; sizeIndex: number; qty: number; note: string }
+  | ({ type: "add" } & Omit<CartItem, "key">)
   | { type: "qty"; key: string; delta: number }
   | { type: "remove"; key: string }
   | { type: "clear" };
@@ -21,10 +22,12 @@ function reducer(state: CartItem[], a: Action): CartItem[] {
     case "hydrate":
       return a.items;
     case "add": {
-      const key = makeKey(a.productId, a.sizeIndex, a.note);
+      const { productId, sizeIndex, qty, note, ingredientesPorPizza } = a;
+      const baseKey = makeKey(productId, sizeIndex, note);
+      const key = ingredientesPorPizza ? JSON.stringify([productId, sizeIndex, note, ingredientesPorPizza]) : baseKey;
       const ex = state.find((i) => i.key === key);
       if (ex) return state.map((i) => (i.key === key ? { ...i, qty: Math.min(50, i.qty + a.qty) } : i));
-      return [...state, { key, productId: a.productId, sizeIndex: a.sizeIndex, qty: a.qty, note: a.note }];
+      return [...state, { key, productId, sizeIndex, qty, note, ingredientesPorPizza }];
     }
     case "qty":
       return state
@@ -41,7 +44,7 @@ interface Store {
   items: CartItem[];
   count: number;
   subtotal: number;
-  add: (productId: string, sizeIndex: number, qty: number, note?: string) => void;
+  add: (productId: string, sizeIndex: number, qty: number, note?: string, ingredientesPorPizza?: string[][]) => void;
   changeQty: (key: string, delta: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -51,6 +54,9 @@ interface Store {
   closeProduct: () => void;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
+  fulfillment: Fulfillment;
+  updateFulfillment: (update: Partial<Fulfillment>) => void;
+  saveFulfillment: (value: Fulfillment) => void;
   /** último producto agregado (para el aviso) */
   lastAdded: { name: string; n: number } | null;
 }
@@ -61,6 +67,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [items, dispatch] = useReducer(reducer, []);
   const [productId, setProductId] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [fulfillment, updateFulfillment] = useReducer(
+    (current: Fulfillment, update: Partial<Fulfillment>) => ({ ...current, ...update }),
+    DEFAULT_FULFILLMENT,
+  );
   const [lastAdded, setLastAdded] = useState<Store["lastAdded"]>(null);
   /** Solo se guarda después de un cambio hecho por el usuario (nunca el carrito vacío inicial). */
   const dirty = useRef(false);
@@ -71,6 +81,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // Cargar carrito guardado (solo en el cliente, después de hidratar)
   useEffect(() => {
+    updateFulfillment(readFulfillment());
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -92,8 +103,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items]);
 
-  const add = useCallback((pid: string, sizeIndex: number, qty: number, note = "") => {
-    act({ type: "add", productId: pid, sizeIndex, qty, note: note.trim() });
+  const saveFulfillment = useCallback((value: Fulfillment) => {
+    const saved = { ...value, direccion: value.direccion.trim() };
+    updateFulfillment(saved);
+    try {
+      localStorage.setItem(FULFILLMENT_KEY, JSON.stringify(saved));
+    } catch {
+      // El pedido aún puede usar la dirección en memoria.
+    }
+  }, []);
+
+  const add = useCallback((pid: string, sizeIndex: number, qty: number, note = "", ingredientesPorPizza?: string[][]) => {
+    const armado = ingredientesPorPizza?.map((pizza) => [...pizza].sort());
+    act({ type: "add", productId: pid, sizeIndex, qty, note: note.trim(), ingredientesPorPizza: armado });
     const p = productoPorId.get(pid);
     if (p) setLastAdded((prev) => ({ name: p.nombre, n: (prev?.n ?? 0) + 1 }));
   }, [act]);
@@ -112,9 +134,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       closeProduct: () => setProductId(null),
       cartOpen,
       setCartOpen,
+      fulfillment,
+      updateFulfillment,
+      saveFulfillment,
       lastAdded,
     }),
-    [items, add, act, productId, cartOpen, lastAdded],
+    [items, add, act, productId, cartOpen, fulfillment, updateFulfillment, saveFulfillment, lastAdded],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

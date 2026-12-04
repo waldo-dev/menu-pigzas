@@ -6,8 +6,8 @@ import { waLink } from "@/lib/whatsapp";
 
 export function Contact() {
   return (
-    <section id="contacto" className="scroll-mt-[72px] bg-cream pb-20" aria-labelledby="contacto-title">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="contacto" className="site-anchor bg-cream pb-20" aria-labelledby="contacto-title">
+      <div className="store-wrap">
         <div data-reveal className="overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-black/[0.04] lg:grid lg:grid-cols-[1fr_1.1fr]">
           <div className="p-6 sm:p-10">
             <p className="eyebrow">Contacto</p>

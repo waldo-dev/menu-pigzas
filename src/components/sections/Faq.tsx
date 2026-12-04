@@ -6,7 +6,7 @@ import { waLink } from "@/lib/whatsapp";
 export function Faq() {
   return (
     <section className="bg-cream pb-24" aria-labelledby="faq-title">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <div className="store-wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Preguntas frecuentes</p>
           <h2 id="faq-title" className="mt-3 text-[2.6rem] font-extrabold sm:text-5xl">

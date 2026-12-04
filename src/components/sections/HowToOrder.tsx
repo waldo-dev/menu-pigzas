@@ -32,7 +32,7 @@ function ChatMock() {
 export function HowToOrder() {
   return (
     <section className="bg-cream pt-8 pb-24" aria-labelledby="como-title">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="store-wrap">
         <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Así de simple</p>

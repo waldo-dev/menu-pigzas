@@ -7,7 +7,7 @@ import { waLink } from "@/lib/whatsapp";
 export function Events() {
   return (
     <section id="eventos" className="scroll-mt-[72px] bg-coal-grain py-20 text-cream" aria-labelledby="eventos-title">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+      <div className="store-wrap grid items-center gap-12 lg:grid-cols-2">
         <div data-reveal>
           <p className="eyebrow eyebrow-dark">
             <CalendarHeart className="size-4" /> Pigzas Eventos

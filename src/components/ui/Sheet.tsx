@@ -41,7 +41,7 @@ export function Sheet({
         const f = panel.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     };
@@ -56,7 +56,7 @@ export function Sheet({
 
   return (
     <div
-      className={clsx("fixed inset-0 z-[60] transition-[visibility] duration-300", open ? "visible" : "invisible")}
+      className={clsx("fixed inset-0 z-[60]", !open && "transition-[visibility] duration-300", open ? "visible" : "invisible")}
       aria-hidden={!open}
     >
       <div
@@ -70,9 +70,7 @@ export function Sheet({
         aria-label={label}
         tabIndex={-1}
         className={clsx(
-          "absolute flex max-h-[92dvh] flex-col overflow-hidden bg-white shadow-pop outline-none transition-transform duration-300 ease-out",
-          // móvil: bottom sheet
-          "inset-x-0 bottom-0 rounded-t-[1.75rem]",
+          "absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-pop outline-none transition-transform duration-300 ease-out",
           open ? "translate-y-0" : "translate-y-full",
           variant === "center" &&
             "sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[min(520px,92vw)] sm:-translate-x-1/2 sm:rounded-[1.75rem] " +
@@ -85,7 +83,7 @@ export function Sheet({
         <div className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-black/15 sm:hidden" aria-hidden />
         <button
           onClick={onClose}
-          className="group absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-ink hover:text-white active:scale-90"
+          className="group absolute top-3 right-3 z-20 grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-ink hover:text-white active:scale-90"
           aria-label="Cerrar"
         >
           <X className="size-5 transition duration-300 group-hover:rotate-90" />

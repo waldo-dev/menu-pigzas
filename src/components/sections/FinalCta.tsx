@@ -8,13 +8,13 @@ import { waLink } from "@/lib/whatsapp";
 /** Cierre de la página: la foto viva de la portada a todo el ancho, con el llamado a pedir encima. */
 export function FinalCta() {
   return (
-    <section className="bg-cream px-4 pb-20 sm:px-6" aria-labelledby="cta-title">
+    <section className="store-wrap bg-cream pb-20" aria-labelledby="cta-title">
       <div
         data-reveal="zoom"
-        className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.25rem] bg-coal text-white shadow-pop"
+        className="relative isolate overflow-hidden rounded-[2.25rem] bg-coal text-white shadow-pop"
       >
         <div className="absolute inset-0 -z-10">
-          <FotoViva id="hero" src={fotoHero ?? "/img/productos/hero.jpg"} alt="" sizes="(min-width: 1152px) 1152px, 100vw" />
+          <FotoViva id="hero" src={fotoHero ?? "/img/productos/hero.jpg"} alt="" sizes="100vw" />
         </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-coal via-coal/85 to-coal/10" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-coal/80 via-transparent to-transparent md:hidden" />

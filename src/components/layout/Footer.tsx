@@ -7,7 +7,7 @@ import { waLink } from "@/lib/whatsapp";
 export function Footer() {
   return (
     <footer className="bg-coal pt-16 pb-28 text-cream/80 md:pb-12">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="store-wrap grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Image src="/logo.png" alt="Pigzas Pizzería" width={150} height={125} className="h-24 w-auto" />
           <p className="mt-4 max-w-xs text-pretty">
@@ -67,7 +67,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 px-4 pt-6 text-sm text-cream/50 sm:px-6">
+      <div className="store-wrap mt-12 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-6 text-sm text-cream/50">
         <p>© Pigzas Pizzería · Puente Alto, Chile</p>
         <p>Hecho con 🧀 para los amantes de la pizza</p>
       </div>

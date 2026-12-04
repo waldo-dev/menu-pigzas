@@ -1,20 +1,39 @@
 "use client";
 
-import { FotoViva } from "@/components/motion/FotoViva";
+import Image from "next/image";
+import { useRef, type MouseEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { productosDisponibles } from "@/data/menu";
 import { clp } from "@/lib/format";
 import type { Product } from "@/types/menu";
 import { PromoArt } from "@/components/ui/PromoArt";
 import { useStore } from "@/components/store/StoreProvider";
+import { ProductBuilder } from "@/components/menu/ProductSheet";
 
 const minPrice = (p: Product) => Math.min(...p.tamanos.map((t) => t.precio));
+const BUILDER_ID = "armador-promo";
 
 export function Promos() {
-  const { openProduct } = useStore();
+  const { productId, openProduct, closeProduct } = useStore();
+  const trigger = useRef<HTMLButtonElement>(null);
   const promos = productosDisponibles.filter((p) => p.categoria === "promos");
   if (!promos.length) return null;
   const [top, ...resto] = promos;
+  const active = promos.find((p) => p.id === productId && p.armable);
+
+  const close = () => {
+    closeProduct();
+    trigger.current?.focus();
+  };
+
+  const select = (p: Product, event: MouseEvent<HTMLButtonElement>) => {
+    if (active?.id === p.id) {
+      close();
+      return;
+    }
+    trigger.current = event.currentTarget;
+    openProduct(p.id);
+  };
 
   return (
     <section id="promos" className="cheese-drip scroll-mt-[72px] bg-coal-grain pt-24 pb-20 text-cream" aria-labelledby="promos-title">
@@ -26,13 +45,15 @@ export function Promos() {
               Más Pigza, <span className="text-cheese">menos luca</span>
             </h2>
           </div>
-          <p className="max-w-sm text-cream/65 md:text-right">Precios oficiales de Pigzas. Todas las Pigzas llevan 2 ingredientes a elección.</p>
+          <p className="max-w-sm text-cream/65 md:text-right">Cada pizza incluye 2 ingredientes a elección y puedes pedir extras.</p>
         </div>
 
         {/* Promo destacada */}
         <button
           data-reveal="zoom"
-          onClick={() => openProduct(top.id)}
+          onClick={(event) => select(top, event)}
+          aria-expanded={top.armable ? active?.id === top.id : undefined}
+          aria-controls={active?.id === top.id ? BUILDER_ID : undefined}
           className="group relative mt-10 grid w-full overflow-hidden rounded-[2rem] bg-black text-left ring-1 ring-white/10 transition hover:ring-brand md:grid-cols-[1.15fr_0.85fr]"
         >
           <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10">
@@ -54,12 +75,12 @@ export function Promos() {
           <div className="relative min-h-72 md:min-h-full">
             {top.tieneFoto ? (
               <>
-                <FotoViva
-                  id={top.id}
+                <Image
+                  fill
                   src={top.imagen}
                   alt={top.nombre}
                   sizes="(min-width: 768px) 420px, 100vw"
-                  className="transition duration-700 group-hover:scale-105"
+                  className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/10 to-transparent md:via-transparent" />
               </>
@@ -68,30 +89,34 @@ export function Promos() {
             )}
           </div>
         </button>
+        {active?.id === top.id && <ProductBuilder key={active.id} id={BUILDER_ID} product={active} onDone={close} />}
 
         {/* Resto de promos: carrusel en móvil, grilla en escritorio */}
         <ul className="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
           {resto.map((p, i) => (
             <li key={p.id} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties} className="w-[78%] shrink-0 snap-start sm:w-auto">
-              <PromoCard product={p} onOpen={() => openProduct(p.id)} />
+              <PromoCard product={p} onOpen={(event) => select(p, event)} expanded={active?.id === p.id} />
             </li>
           ))}
         </ul>
+        {active && active.id !== top.id && <ProductBuilder key={active.id} id={BUILDER_ID} product={active} onDone={close} />}
       </div>
     </section>
   );
 }
 
-function PromoCard({ product: p, onOpen }: { product: Product; onOpen: () => void }) {
+function PromoCard({ product: p, onOpen, expanded }: { product: Product; onOpen: (event: MouseEvent<HTMLButtonElement>) => void; expanded: boolean }) {
   const min = minPrice(p);
   return (
     <button
       onClick={onOpen}
+      aria-expanded={p.armable ? expanded : undefined}
+      aria-controls={expanded ? BUILDER_ID : undefined}
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-black text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-brand"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         {p.tieneFoto ? (
-          <FotoViva id={p.id} src={p.imagen} alt={p.nombre} sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 78vw" className="transition duration-500 group-hover:scale-105" />
+          <Image fill src={p.imagen} alt={p.nombre} sizes="(min-width:1024px) 270px, (min-width:640px) 45vw, 78vw" className="object-cover transition duration-500 group-hover:scale-105" />
         ) : (
           <PromoArt product={p} className="absolute inset-0 transition duration-500 group-hover:scale-105" />
         )}

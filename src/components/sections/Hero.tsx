@@ -1,115 +1,79 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowDown, Bike, Camera } from "lucide-react";
-import { site } from "@/config/site";
-import { INSTAGRAM_POSTS } from "@/data/presencia";
-import { fotoHero } from "@/data/menu";
-import { FotoViva } from "@/components/motion/FotoViva";
-import { StatusBadge } from "@/components/ui/StatusBadge";
-import { Burst } from "@/components/ui/Burst";
-import { WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { waLink } from "@/lib/whatsapp";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useAutoSlide } from "@/components/motion/useAutoSlide";
+import { useStore } from "@/components/store/StoreProvider";
+import { productoPorId } from "@/data/menu";
+import { clp } from "@/lib/format";
+
+const BANNERS = [
+  {
+    productId: "combo-pigzas-10000",
+    image: "/img/banners/combo-pigzas.webp",
+    description: "Pizza personal de 2 ingredientes, 3 nuggets, 3 empanadas y 3 tutos de pollo crispy.",
+    action: "Armar mi combo",
+  },
+  {
+    productId: "2x1-familiar",
+    image: "/img/banners/2x1-familiar.webp",
+    description: "Dos pizzas familiares a la piedra, cada una con 2 ingredientes a elección.",
+    action: "Armar mi 2x1",
+  },
+] as const;
+
+const controlStyle = "grid size-11 shrink-0 place-items-center rounded-lg border border-line bg-white text-grape hover:border-brand hover:bg-brand-soft focus-visible:outline-brand";
 
 export function Hero() {
-  const avatars = INSTAGRAM_POSTS.slice(0, 4);
+  const slides = useAutoSlide(BANNERS.length, 8000);
+  const { openProduct } = useStore();
+  const banner = BANNERS[slides.index];
+  const product = productoPorId.get(banner.productId);
+  if (!product) return null;
+
   return (
-    <section id="inicio" className="bg-coal-grain relative isolate overflow-hidden text-cream">
-      {/* luz ambiente: el mismo morado/cálido de las fotos de producto */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/4 right-[8%] size-[34rem] rounded-full bg-brand/25 blur-[120px]" />
-        <div className="absolute -bottom-40 left-[20%] size-[26rem] rounded-full bg-red/20 blur-[110px]" />
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24">
-        <div className="text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-bold backdrop-blur">
-            🐷 Pizzería artesanal · {site.direccion.comuna}
-          </span>
-          <h1 className="mt-5 text-[2.9rem] font-extrabold text-balance text-white sm:text-6xl lg:text-7xl">
-            Pizzas a la piedra que son{" "}
-            <span className="relative inline-block text-cheese">
-              Pigzaliciosas
-              <svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 w-full text-brand" preserveAspectRatio="none">
-                <path d="M2 14 Q 75 2 150 10 T 298 6" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-              </svg>
-            </span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-cream/75 lg:mx-0">
-            Salsa de tomates casera, harta mozzarella y promos 2x1 toda la semana. Arma tu pedido en un minuto y nos llega directo a
-            WhatsApp. 🍕
+    <section id="inicio" aria-label="Ofertas de Pigzas" aria-roledescription="carrusel" className="site-anchor" {...slides.interaction}>
+      <h1 className="sr-only">Pigzas Pizzería · Pizzas a la piedra en Puente Alto</h1>
+      <div className="grid overflow-hidden bg-grape text-white md:min-h-[clamp(19rem,31vw,40rem)] md:grid-cols-[46fr_54fr]">
+        <div className="store-wrap min-w-0 py-5 md:flex md:flex-col md:items-start md:justify-center md:py-8">
+          <h2 className="text-[2.4rem] leading-[.95] font-extrabold text-balance sm:text-[3.5rem] lg:text-[4.2rem]">{product.nombre}</h2>
+          <p className="mt-2 font-display text-4xl leading-none font-extrabold text-cheese sm:text-5xl">
+            {product.tamanos.length > 1 && <span className="mr-2 text-lg font-bold">Desde</span>}
+            {clp(product.tamanos[0].precio)}
           </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <a
-              href="#menu"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-cheese px-7 py-4 text-lg font-extrabold text-ink shadow-[0_6px_0_#c98f00] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none"
-            >
-              Ver el menú <ArrowDown className="size-5 transition group-hover:translate-y-0.5" />
-            </a>
-            <a
-              href={waLink("¡Hola Pigzas! 🐷 Quiero hacer un pedido")}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/25 px-7 py-4 text-lg font-bold text-white transition hover:border-wa hover:bg-wa"
-            >
-              <WhatsAppIcon className="size-6" /> Pedir por WhatsApp
-            </a>
-          </div>
-
-          {/* confianza */}
-          <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-            <StatusBadge className="bg-white/10! text-white!" />
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-cream/80">
-              <Bike className="size-5 text-cheese" /> Despacho a {site.comunasDespacho.join(" y ")}
-            </span>
-          </div>
-          <a
-            href={site.instagram.url}
-            target="_blank"
-            rel="noopener"
-            className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-white/5 py-2 pr-4 pl-2 transition hover:bg-white/10"
+          <p className="mt-2 max-w-sm text-sm leading-snug text-white/95 sm:text-base">{banner.description}</p>
+          <button
+            type="button"
+            onClick={() => openProduct(product.id)}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-cheese px-4 py-2.5 text-sm font-black text-ink hover:bg-[#ffd05e] focus-visible:outline-white sm:mt-5 sm:px-5 sm:text-base"
           >
-            <span className="flex -space-x-3">
-              {avatars.map((a) => (
-                <Image key={a.code} src={a.imagen} alt="" width={40} height={40} className="size-10 rounded-full border-2 border-coal object-cover" />
-              ))}
-            </span>
-            <span className="text-left text-sm leading-tight">
-              <b className="block text-white">+{site.instagram.seguidores.toLocaleString("es-CL")} seguidores</b>
-              <span className="text-cream/70">nos siguen en Instagram {site.instagram.usuario}</span>
-            </span>
-          </a>
+            {banner.action} <ArrowRight className="size-4" />
+          </button>
         </div>
-
-        {/* foto real */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative aspect-[4/3.4] rotate-2 overflow-hidden rounded-[2rem] border-[6px] border-white shadow-pop">
-            <FotoViva
-              id="hero"
-              src={fotoHero ?? "/img/instagram/DefYchLTlXF.jpg"}
-              alt="Pigza de pepperoni y pimentón horneada a la piedra por Pigzas"
-              priority
-              sizes="(min-width: 1024px) 520px, 90vw"
+        <div className="relative order-first aspect-[3/2] overflow-hidden bg-brand-dark md:order-none md:aspect-auto">
+          {BANNERS.map((slide, i) => (
+            <Image
+              key={slide.image}
+              src={slide.image}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : "low"}
+              sizes="(min-width: 768px) 54vw, 100vw"
+              className={`object-cover transition-opacity duration-300 motion-reduce:transition-none ${i === slides.index ? "opacity-100" : "opacity-0"}`}
             />
-            {!fotoHero && (
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">
-                <Camera className="size-3.5" /> Foto real de nuestra cocina
-              </span>
-            )}
-          </div>
-          <Image
-            src="/logo.png"
-            alt=""
-            width={260}
-            height={216}
-            className="absolute -bottom-10 -left-6 w-40 animate-float drop-shadow-[0_12px_20px_rgb(0_0_0/0.45)] sm:w-52"
-          />
-          <a href="#promos" aria-label="Ver promo 2x1 Familiar desde $16.990" className="absolute -top-8 -right-4 rotate-12 transition hover:scale-105 hover:rotate-6">
-            <Burst className="w-32 drop-shadow-[0_8px_16px_rgb(0_0_0/0.5)] sm:w-40">
-              <span className="block text-4xl font-black sm:text-5xl">2x1</span>
-              <span className="block text-[11px] font-bold sm:text-xs">Familiar desde</span>
-              <span className="block text-lg font-black sm:text-xl">$16.990</span>
-            </Burst>
-          </a>
+          ))}
+          <span className="absolute right-2 bottom-2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white">Imagen referencial</span>
+        </div>
+      </div>
+      <div role="group" aria-label="Controles del banner" className="store-wrap relative mt-2 flex items-center justify-end gap-2">
+        <button type="button" onClick={() => slides.step(-1)} className={controlStyle} aria-label="Oferta anterior"><ChevronLeft className="size-5" /></button>
+        <span className="min-w-10 text-center text-sm font-bold tabular-nums text-grape">{slides.index + 1} / {BANNERS.length}</span>
+        <button type="button" onClick={() => slides.step(1)} className={controlStyle} aria-label="Siguiente oferta"><ChevronRight className="size-5" /></button>
+        <div className="absolute top-0 left-[var(--store-gutter)]">
+          <button type="button" onClick={slides.togglePause} className="sr-only rounded-lg border-line bg-white text-sm font-bold text-grape focus-visible:not-sr-only focus-visible:border focus-visible:px-3 focus-visible:py-2 motion-reduce:hidden">
+            {slides.paused ? "Reanudar banner" : "Pausar banner"}
+          </button>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-export type CategoryId = "promos" | "arma" | "favoritas" | "veggie" | "acompanamientos" | "bebidas";
+export type CategoryId = "combos" | "promos" | "arma" | "favoritas" | "veggie" | "acompanamientos" | "bebidas";
 
 export interface Category {
   id: CategoryId;
@@ -35,30 +35,34 @@ export interface Product {
   tieneFoto?: boolean;
   /** (calculado) la imagen es generada/referencial: se avisa "Imagen referencial". */
   imagenReferencial?: boolean;
-  /** El cliente elige ingredientes: `max` por pizza, para `pizzas` pizzas (por defecto 1). */
-  armable?: { max: number; pizzas?: number };
+  /** Ingredientes incluidos por pizza y cantidad de pizzas personalizables. */
+  armable?: { incluidos: number; pizzas?: number };
   /** Precio aún no confirmado por Pigzas (solo informativo para el equipo). */
   precioReferencial?: boolean;
   disponible?: boolean;
 }
 
 export interface CartItem {
-  /** clave única: id + tamaño + nota */
+  /** Clave única por producto, tamaño, nota y armado. */
   key: string;
   productId: string;
   sizeIndex: number;
   qty: number;
   note: string;
+  ingredientesPorPizza?: string[][];
 }
 
 export type OrderType = "delivery" | "retiro";
 
-export interface CustomerData {
+export interface Fulfillment {
   tipo: OrderType;
-  nombre: string;
-  telefono: string;
   direccion: string;
   comuna: string;
+}
+
+export interface CustomerData extends Fulfillment {
+  nombre: string;
+  telefono: string;
   pago: string;
   comentario: string;
 }
