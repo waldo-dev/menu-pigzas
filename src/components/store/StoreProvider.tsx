@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { productoPorId } from "@/data/menu";
 import { lineTotal } from "@/lib/whatsapp";
 import { DEFAULT_FULFILLMENT, FULFILLMENT_KEY, readFulfillment } from "@/lib/fulfillment";
 import type { CartItem, Fulfillment } from "@/types/menu";
+import type { Storefront, StorefrontProduct } from "@/lib/storefront-schema";
 
 const STORAGE_KEY = "pigzas_cart_v3"; // v3: menú con promos reales de los afiches
 
@@ -41,6 +41,9 @@ function reducer(state: CartItem[], a: Action): CartItem[] {
 }
 
 interface Store {
+  storefront: Storefront;
+  catalog: ReadonlyMap<string, StorefrontProduct>;
+  checkout: boolean;
   items: CartItem[];
   count: number;
   subtotal: number;
@@ -63,13 +66,15 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
+export function StoreProvider({ children, storefront, checkout }: { children: React.ReactNode; storefront: Storefront; checkout: boolean }) {
+  const catalog = useMemo(() => new Map(storefront.products.map((p) => [p.id, p])), [storefront.products]);
+  const operations = storefront.operations;
   const [items, dispatch] = useReducer(reducer, []);
   const [productId, setProductId] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [fulfillment, updateFulfillment] = useReducer(
     (current: Fulfillment, update: Partial<Fulfillment>) => ({ ...current, ...update }),
-    DEFAULT_FULFILLMENT,
+    { ...DEFAULT_FULFILLMENT, comuna: operations.comunas[0] },
   );
   const [lastAdded, setLastAdded] = useState<Store["lastAdded"]>(null);
   /** Solo se guarda después de un cambio hecho por el usuario (nunca el carrito vacío inicial). */
@@ -81,18 +86,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // Cargar carrito guardado (solo en el cliente, después de hidratar)
   useEffect(() => {
-    updateFulfillment(readFulfillment());
+    updateFulfillment(readFulfillment(operations.comunas));
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as CartItem[];
-        const valid = parsed.filter((i) => productoPorId.get(i.productId)?.tamanos[i.sizeIndex]);
+        const valid = parsed.filter((i) => i && catalog.get(i.productId)?.tamanos[i.sizeIndex] && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= 50);
         dispatch({ type: "hydrate", items: valid });
       }
     } catch {
       /* almacenamiento no disponible */
     }
-  }, []);
+  }, [catalog, operations.comunas]);
 
   useEffect(() => {
     if (!dirty.current) return;
@@ -116,15 +121,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const add = useCallback((pid: string, sizeIndex: number, qty: number, note = "", ingredientesPorPizza?: string[][]) => {
     const armado = ingredientesPorPizza?.map((pizza) => [...pizza].sort());
     act({ type: "add", productId: pid, sizeIndex, qty, note: note.trim(), ingredientesPorPizza: armado });
-    const p = productoPorId.get(pid);
+    const p = catalog.get(pid);
     if (p) setLastAdded((prev) => ({ name: p.nombre, n: (prev?.n ?? 0) + 1 }));
-  }, [act]);
+  }, [act, catalog]);
 
   const value = useMemo<Store>(
     () => ({
+      storefront,
+      catalog,
+      checkout,
       items,
       count: items.reduce((s, i) => s + i.qty, 0),
-      subtotal: items.reduce((s, i) => s + lineTotal(i), 0),
+      subtotal: items.reduce((s, i) => s + lineTotal(i, catalog, operations), 0),
       add,
       changeQty: (key, delta) => act({ type: "qty", key, delta }),
       remove: (key) => act({ type: "remove", key }),
@@ -139,7 +147,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       saveFulfillment,
       lastAdded,
     }),
-    [items, add, act, productId, cartOpen, fulfillment, updateFulfillment, saveFulfillment, lastAdded],
+    [storefront, catalog, checkout, operations, items, add, act, productId, cartOpen, fulfillment, updateFulfillment, saveFulfillment, lastAdded],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

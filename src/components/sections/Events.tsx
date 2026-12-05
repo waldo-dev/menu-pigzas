@@ -3,8 +3,9 @@ import { CalendarHeart, MapPinned } from "lucide-react";
 import { NOS_HAS_VISTO_EN, TIPOS_EVENTO } from "@/data/presencia";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { waLink } from "@/lib/whatsapp";
+import { defaultCopy } from "@/data/storefront-copy";
 
-export function Events() {
+export function Events({ phone, title, description }: { phone: string; title: string; description: string }) {
   return (
     <section id="eventos" className="scroll-mt-[72px] bg-coal-grain py-20 text-cream" aria-labelledby="eventos-title">
       <div className="store-wrap grid items-center gap-12 lg:grid-cols-2">
@@ -13,10 +14,10 @@ export function Events() {
             <CalendarHeart className="size-4" /> Pigzas Eventos
           </p>
           <h2 id="eventos-title" className="mt-3 text-[2.6rem] font-extrabold text-white sm:text-6xl">
-            Llevamos las Pigzas <span className="text-cheese">a tu celebración</span>
+            {title === defaultCopy.eventTitle ? <>Llevamos las Pigzas <span className="text-cheese">a tu celebración</span></> : title}
           </h2>
           <p className="mt-4 max-w-lg text-lg text-cream/75">
-            Cumpleaños, la convivencia del curso o el evento de la pega: cotiza con nosotros y disfruta Pigzas a la piedra para todos.
+            {description}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {TIPOS_EVENTO.map((t) => (
@@ -26,7 +27,7 @@ export function Events() {
             ))}
           </ul>
           <a
-            href={waLink("¡Hola Pigzas! 🐷 Quiero cotizar Pigzas para un evento.\nFecha: \nN° de personas: \nComuna: ")}
+            href={waLink("¡Hola Pigzas! 🐷 Quiero cotizar Pigzas para un evento.\nFecha: \nN° de personas: \nComuna: ", phone)}
             target="_blank"
             rel="noopener"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-wa px-7 py-4 text-lg font-extrabold text-white shadow-[0_6px_0_var(--color-wa-dark)] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none"

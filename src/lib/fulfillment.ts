@@ -10,7 +10,7 @@ export const DEFAULT_FULFILLMENT: Fulfillment = {
   comuna: site.comunasDespacho[0],
 };
 
-export function readFulfillment(): Fulfillment {
+export function readFulfillment(comunas: readonly string[] = site.comunasDespacho): Fulfillment {
   for (const key of [FULFILLMENT_KEY, CUSTOMER_KEY]) {
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null") as Partial<Fulfillment> | null;
@@ -18,11 +18,11 @@ export function readFulfillment(): Fulfillment {
       return {
         tipo: saved.tipo,
         direccion: typeof saved.direccion === "string" ? saved.direccion.trim() : "",
-        comuna: site.comunasDespacho.find((comuna) => comuna === saved.comuna) ?? DEFAULT_FULFILLMENT.comuna,
+        comuna: comunas.find((comuna) => comuna === saved.comuna) ?? comunas[0],
       };
     } catch {
       // Se intenta recuperar el formato anterior.
     }
   }
-  return DEFAULT_FULFILLMENT;
+  return { ...DEFAULT_FULFILLMENT, comuna: comunas[0] };
 }

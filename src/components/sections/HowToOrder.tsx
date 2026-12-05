@@ -2,6 +2,7 @@ import { CheckCheck } from "lucide-react";
 import { FotoViva } from "@/components/motion/FotoViva";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { FOTOS } from "@/data/fotos.generated";
+import { defaultCopy } from "@/data/storefront-copy";
 
 const STEPS = [
   { n: "01", title: "Elige tus Pigzas", text: "Una promo, una favorita o arma la tuya con 2 ingredientes.", foto: "2x1-familiar" },
@@ -29,7 +30,7 @@ function ChatMock() {
   );
 }
 
-export function HowToOrder() {
+export function HowToOrder({ title, description }: { title: string; description: string }) {
   return (
     <section className="bg-cream pt-8 pb-24" aria-labelledby="como-title">
       <div className="store-wrap">
@@ -37,10 +38,10 @@ export function HowToOrder() {
           <div>
             <p className="eyebrow">Así de simple</p>
             <h2 id="como-title" className="mt-3 text-[2.6rem] font-extrabold sm:text-5xl">
-              Pedir es <span className="text-brand">facilito</span>
+              {title === defaultCopy.orderTitle ? <>Pedir es <span className="text-brand">facilito</span></> : title}
             </h2>
           </div>
-          <p className="max-w-sm text-muted md:text-right">Tres pasos y tu Pigza va en camino. Sin apps ni registros.</p>
+          <p className="max-w-sm text-muted md:text-right">{description}</p>
         </div>
 
         <ol className="mt-10 grid gap-5 md:grid-cols-3 md:gap-6">

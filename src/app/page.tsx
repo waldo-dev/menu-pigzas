@@ -11,25 +11,37 @@ import { ProductSheet } from "@/components/menu/ProductSheet";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingActions } from "@/components/cart/FloatingActions";
 import { RevealObserver } from "@/components/motion/RevealObserver";
+import { StoreProvider } from "@/components/store/StoreProvider";
+import { publicStorefront } from "@/server/storefront";
+import { Suspense } from "react";
 
-export default function Home() {
+async function Storefront() {
+  const { document, checkout } = await publicStorefront();
+  const { operations, sections, faqs, copy } = document;
   return (
-    <>
+    <StoreProvider storefront={document} checkout={checkout}>
+      <a href="#menu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        Saltar al menú
+      </a>
       <Header />
       <main>
         <Hero />
         <MenuSection />
-        <HowToOrder />
-        <Events />
-        <Contact />
-        <Faq />
-        <FinalCta />
+        {sections.howTo && <HowToOrder title={copy.orderTitle} description={copy.orderDescription} />}
+        {sections.events && <Events phone={operations.whatsapp} title={copy.eventTitle} description={copy.eventDescription} />}
+        {sections.contact && <Contact operations={operations} />}
+        {sections.faq && <Faq entries={faqs} phone={operations.whatsapp} />}
+        {sections.closing && <FinalCta phone={operations.whatsapp} title={copy.closingTitle} description={copy.closingDescription} />}
       </main>
-      <Footer />
+      <Footer operations={operations} />
       <ProductSheet />
       <CartDrawer />
       <FloatingActions />
       <RevealObserver />
-    </>
+    </StoreProvider>
   );
+}
+
+export default function Home() {
+  return <Suspense fallback={<main className="store-wrap py-12"><p role="status">Cargando la carta de Pigzas…</p></main>}><Storefront /></Suspense>;
 }

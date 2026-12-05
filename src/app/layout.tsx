@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import { site } from "@/config/site";
-import { StoreProvider } from "@/components/store/StoreProvider";
 import "./globals.css";
 
 const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["600", "700", "800"] });
@@ -66,10 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es-CL" className={`${baloo.variable} ${nunito.variable}`}>
       <body className="min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-        <a href="#menu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
-          Saltar al menú
-        </a>
-        <StoreProvider>{children}</StoreProvider>
+        {children}
       </body>
     </html>
   );

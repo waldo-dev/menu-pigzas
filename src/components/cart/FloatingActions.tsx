@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 /** Barra inferior en móvil, botón flotante de WhatsApp y aviso de "agregado". */
 export function FloatingActions() {
-  const { count, subtotal, setCartOpen, lastAdded } = useStore();
+  const { count, subtotal, setCartOpen, lastAdded, storefront } = useStore();
   // El aviso se muestra para el último producto agregado hasta que pasa el tiempo
   const [dismissed, setDismissed] = useState(0);
   const toast = lastAdded && lastAdded.n !== dismissed ? lastAdded.name : null;
@@ -37,7 +37,7 @@ export function FloatingActions() {
 
       {/* WhatsApp flotante (escritorio, o móvil sin carrito) */}
       <a
-        href={waLink("¡Hola Pigzas! 🐷 Tengo una consulta")}
+        href={waLink("¡Hola Pigzas! 🐷 Tengo una consulta", storefront.operations.whatsapp)}
         target="_blank"
         rel="noopener"
         aria-label="Escríbenos por WhatsApp"

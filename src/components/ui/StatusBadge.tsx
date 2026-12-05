@@ -3,17 +3,18 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { estadoLocal, type Estado } from "@/lib/horario";
+import type { Operations } from "@/lib/storefront-schema";
 
 /** Muestra "Abierto · cierra 22:30" o "Cerrado · abre hoy 13:00". Se calcula en el navegador. */
-export function StatusBadge({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function StatusBadge({ className, compact = false, hours }: { className?: string; compact?: boolean; hours?: Operations["horas"] }) {
   const [estado, setEstado] = useState<Estado | null>(null);
 
   useEffect(() => {
-    const tick = () => setEstado(estadoLocal());
+    const tick = () => setEstado(estadoLocal(new Date(), hours));
     tick();
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
-  }, []);
+  }, [hours]);
 
   if (!estado) {
     return <span className={clsx("inline-block h-7 w-24 animate-pulse rounded-full bg-black/5", className)} aria-hidden />;

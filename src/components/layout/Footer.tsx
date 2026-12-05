@@ -3,22 +3,24 @@ import { MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { waLink } from "@/lib/whatsapp";
+import { directions, openingRows, phoneLabel } from "@/data/storefront";
+import type { Operations } from "@/lib/storefront-schema";
 
-export function Footer() {
+export function Footer({ operations }: { operations: Operations }) {
   return (
     <footer className="bg-coal pt-16 pb-28 text-cream/80 md:pb-12">
       <div className="store-wrap grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Image src="/logo.png" alt="Pigzas Pizzería" width={150} height={125} className="h-24 w-auto" />
           <p className="mt-4 max-w-xs text-pretty">
-            Pizzería artesanal de Puente Alto. Pigzas a la piedra con salsa de tomates casera y mucho cariño. 🐷💜
+            Pizzería artesanal de {operations.comuna}. Pigzas a la piedra con salsa de tomates casera y mucho cariño. 🐷💜
           </p>
           <div className="mt-5 flex gap-3">
             {[
               { href: site.instagram.url, label: "Instagram", Icon: InstagramIcon },
               { href: site.tiktok.url, label: "TikTok", Icon: TikTokIcon },
               { href: site.facebook.url, label: "Facebook", Icon: FacebookIcon },
-              { href: waLink("¡Hola Pigzas! 🐷"), label: "WhatsApp", Icon: WhatsAppIcon },
+              { href: waLink("¡Hola Pigzas! 🐷", operations.whatsapp), label: "WhatsApp", Icon: WhatsAppIcon },
             ].map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -41,15 +43,15 @@ export function Footer() {
           <h3 className="text-xl font-extrabold text-white">Visítanos</h3>
           <ul className="mt-4 space-y-3">
             <li>
-              <a href={site.mapaUrl} target="_blank" rel="noopener" className="flex gap-2 hover:text-white">
+              <a href={directions(operations).url} target="_blank" rel="noopener" className="flex gap-2 hover:text-white">
                 <MapPin className="mt-0.5 size-5 shrink-0 text-cheese" />
-                {site.direccion.calle}, {site.direccion.comuna}
+                {operations.calle}, {operations.comuna}
               </a>
             </li>
             <li>
-              <a href={waLink("¡Hola Pigzas! 🐷")} target="_blank" rel="noopener" className="flex gap-2 hover:text-white">
+              <a href={waLink("¡Hola Pigzas! 🐷", operations.whatsapp)} target="_blank" rel="noopener" className="flex gap-2 hover:text-white">
                 <Phone className="mt-0.5 size-5 shrink-0 text-cheese" />
-                {site.telefonoVisible}
+                {phoneLabel(operations.whatsapp)}
               </a>
             </li>
           </ul>
@@ -58,7 +60,7 @@ export function Footer() {
         <div>
           <h3 className="text-xl font-extrabold text-white">Horario</h3>
           <ul className="mt-4 space-y-2">
-            {site.horariosTexto.map((h) => (
+            {openingRows(operations).map((h) => (
               <li key={h.dias} className="flex justify-between gap-4 border-b border-white/10 pb-2">
                 <span>{h.dias}</span>
                 <b className="text-white">{h.horas}</b>

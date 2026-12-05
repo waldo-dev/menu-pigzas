@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { santiagoTime } from "@/data/storefront";
 
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const toMin = (t: string) => {
@@ -12,11 +13,9 @@ export interface Estado {
   detalle: string;
 }
 
-/** Calcula si el local está abierto. Usar SOLO en el cliente (depende de la hora local). */
-export function estadoLocal(now = new Date()): Estado {
-  const H = site.horarioPorDia;
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const d = now.getDay();
+/** Los turnos del local se interpretan en la zona horaria de Santiago. */
+export function estadoLocal(now = new Date(), H = site.horarioPorDia): Estado {
+  const { minutes: mins, day: d } = santiagoTime(now);
 
   const rango = (dia: number) => {
     const r = H[dia];

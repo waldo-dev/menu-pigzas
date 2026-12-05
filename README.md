@@ -3,8 +3,8 @@
 Catálogo y pedidos online para **Pigzas Pizzería** (Araucaria 666, Puente Alto). El cliente arma su carrito y el
 pedido llega armado al WhatsApp de Pigzas (**+56 9 3589 5899**).
 
-Hecho con **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4**. Por ahora es solo front;
-la estructura está pensada para crecer (API, panel de administración, pagos online, etc.).
+Hecho con **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4**.
+La tienda se conecta al backend de Node.js y PostgreSQL mediante `PIGZAS_API_URL`.
 
 ## Desarrollo
 
@@ -16,6 +16,14 @@ npm run lint
 ```
 
 Variable opcional: `NEXT_PUBLIC_SITE_URL` (por defecto `https://pigzas.cl`). Se usa para SEO (Open Graph, sitemap, JSON-LD).
+
+### Conexión con el backend
+
+Copia `.env.example` a `.env.local` y configura `PIGZAS_API_URL` con la URL interna de **back-pigzas**.
+La tienda consulta el catálogo publicado y registra el pedido antes de ofrecer el enlace a WhatsApp.
+En desarrollo, sin esa variable se usa la carta del repositorio y el pedido directo por WhatsApp.
+
+**panel-pigzas** es la aplicación privada donde el equipo administra el catálogo, el contenido, la operación del local y los pedidos.
 
 ## Estructura
 

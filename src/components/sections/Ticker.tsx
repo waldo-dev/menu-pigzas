@@ -2,15 +2,13 @@
 
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
-
-const NOTICES = [
-  { text: "Combo Pigzas Individual por $10.000", href: "#combos" },
-  { text: "2x1 Familiar desde $16.990", href: "#promos" },
-  { text: "Despacho a Puente Alto y La Florida", href: "#contacto" },
-];
+import { useStore } from "@/components/store/StoreProvider";
 
 export function Ticker() {
   const [paused, setPaused] = useState(false);
+  const { storefront } = useStore();
+  const notices = storefront.notices.filter((item) => item.href !== "#contacto" || storefront.sections.contact);
+  if (!notices.length) return null;
 
   return (
     <aside aria-label="Avisos de Pigzas" className="relative flex min-h-10 items-stretch bg-cheese text-ink">
@@ -18,9 +16,9 @@ export function Ticker() {
         <div data-paused={paused || undefined} className="notice-track flex w-max animate-ticker motion-reduce:animate-none">
           {[false, true].map((copy) => (
             <div key={String(copy)} aria-hidden={copy || undefined} className={`notice-set flex shrink-0 justify-around ${copy ? "notice-copy motion-reduce:hidden" : ""}`}>
-              {NOTICES.map((notice) => (
+              {notices.map((notice, index) => (
                 <a
-                  key={notice.href}
+                  key={`${index}-${notice.href}`}
                   href={notice.href}
                   tabIndex={copy ? -1 : undefined}
                   className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 px-6 text-xs font-extrabold whitespace-nowrap hover:underline focus-visible:-outline-offset-3 focus-visible:outline-ink sm:px-9 sm:text-sm"

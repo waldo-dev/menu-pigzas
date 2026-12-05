@@ -5,18 +5,16 @@ import { PizzaPreview } from "./PizzaPreview";
 import { useEffect, useId, useRef, useState } from "react";
 import clsx from "clsx";
 import { Check, Minus, Plus, X } from "lucide-react";
-import { INGREDIENTES, productoPorId } from "@/data/menu";
 import { clp } from "@/lib/format";
 import type { Product } from "@/types/menu";
 import { useStore } from "@/components/store/StoreProvider";
 import { Sheet } from "@/components/ui/Sheet";
 import { PromoArt } from "@/components/ui/PromoArt";
-import { site } from "@/config/site";
 import { costoExtras } from "@/lib/ingredientes";
 
 export function ProductSheet() {
-  const { productId, closeProduct } = useStore();
-  const product = productId ? productoPorId.get(productId) : undefined;
+  const { productId, closeProduct, catalog } = useStore();
+  const product = productId ? catalog.get(productId) : undefined;
   if (product?.armable) return null;
   return (
     <Sheet open={!!product} onClose={closeProduct} label={product?.nombre ?? "Producto"}>
@@ -71,7 +69,8 @@ export function ProductBuilder({
 }
 
 function ProductForm({ product: p, initialSize = 0, onDone }: { product: Product; initialSize?: number; onDone: () => void }) {
-  const { add } = useStore();
+  const { add, storefront } = useStore();
+  const extraPrice = storefront.operations.precioIngredienteExtra;
   const sizeGroup = useId();
   const [size, setSize] = useState(initialSize);
   const [qty, setQty] = useState(1);
@@ -84,7 +83,7 @@ function ProductForm({ product: p, initialSize = 0, onDone }: { product: Product
   const [ingr, setIngr] = useState<string[][]>(() => Array.from({ length: nPizzas }, () => []));
   const selected = ingr[activePizza] ?? [];
 
-  const extras = costoExtras(ingr, incluidos);
+  const extras = costoExtras(ingr, incluidos, extraPrice);
   const total = (p.tamanos[size].precio + extras.costo) * qty;
 
   const toggle = (g: string) => {
@@ -182,9 +181,9 @@ function ProductForm({ product: p, initialSize = 0, onDone }: { product: Product
                     {selected.length}
                   </span>
                 </legend>
-                <p className="mb-3 text-sm text-muted">{incluidos} incluidos por pizza. {site.precioIngredienteExtra == null ? "El local confirma el precio de los extras por WhatsApp." : `Cada extra cuesta ${clp(site.precioIngredienteExtra)}.`}</p>
+                <p className="mb-3 text-sm text-muted">{incluidos} incluidos por pizza. {extraPrice == null ? "El local confirma el precio de los extras por WhatsApp." : `Cada extra cuesta ${clp(extraPrice)}.`}</p>
                 <div className="flex flex-wrap gap-2">
-                  {INGREDIENTES.map((g) => {
+                  {storefront.ingredients.map((g) => {
                     const on = selected.includes(g);
                     return (
                       <button

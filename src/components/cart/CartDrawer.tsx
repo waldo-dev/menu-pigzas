@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
 import { Bike, Minus, Plus, Store, Trash2 } from "lucide-react";
 import { site } from "@/config/site";
-import { productoPorId } from "@/data/menu";
 import { clp } from "@/lib/format";
 import { buildOrderMessage, deliveryInfo, lineTotal, totalExtrasPendientes, waLink } from "@/lib/whatsapp";
 import { resumenIngredientes } from "@/lib/ingredientes";
@@ -19,7 +18,8 @@ type ContactData = Omit<CustomerData, keyof Fulfillment>;
 const EMPTY: ContactData = { nombre: "", telefono: "", pago: site.mediosPago[0], comentario: "" };
 
 export function CartDrawer() {
-  const { items, subtotal, changeQty, remove, cartOpen, setCartOpen, fulfillment, updateFulfillment, saveFulfillment } = useStore();
+  const { items, subtotal, changeQty, remove, cartOpen, setCartOpen, fulfillment, updateFulfillment, saveFulfillment, catalog, storefront, checkout } = useStore();
+  const ops = storefront.operations;
   // El formulario solo se muestra con productos en el carrito (que se cargan después de hidratar),
   // así que leer los datos guardados en el inicializador no produce diferencias con el HTML del servidor.
   const [contact, setData] = useState<ContactData>(() => {
@@ -32,16 +32,21 @@ export function CartDrawer() {
     }
   });
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [receipt, setReceipt] = useState<{ code: string; whatsapp: string } | null>(null);
+  const retry = useRef<{ signature: string; key: string } | null>(null);
 
   const set = <K extends keyof ContactData>(k: K, v: ContactData[K]) => setData((d) => ({ ...d, [k]: v }));
-  const data = { ...contact, ...fulfillment };
-  const del = deliveryInfo(data.tipo);
-  const extrasPendientes = totalExtrasPendientes(items);
+  const data = { ...contact, ...fulfillment, pago: ops.pagos.includes(contact.pago) ? contact.pago : ops.pagos[0] };
+  const del = deliveryInfo(data.tipo, ops);
+  const extrasPendientes = totalExtrasPendientes(items, catalog, ops);
   const isDel = data.tipo === "delivery";
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!items.length) return;
+    if (!items.length || busy) return;
+    setError("");
     saveFulfillment(fulfillment);
     try {
       const { nombre, telefono, direccion, comuna, tipo, pago } = data;
@@ -49,8 +54,30 @@ export function CartDrawer() {
     } catch {
       /* noop */
     }
-    window.open(waLink(buildOrderMessage(items, { ...data, direccion: data.direccion.trim() })), "_blank", "noopener");
-    setSent(true);
+    const customer = { ...data, direccion: data.direccion.trim() };
+    if (!checkout) {
+      window.open(waLink(buildOrderMessage(items, customer, catalog, ops), ops.whatsapp), "_blank", "noopener");
+      setSent(true);
+      return;
+    }
+    setBusy(true);
+    setReceipt(null);
+    try {
+      const order = { items, customer, expectedSubtotal: subtotal, expectedDelivery: del.pendiente ? null : del.costo, expectedExtras: extrasPendientes };
+      const signature = JSON.stringify(order);
+      if (retry.current?.signature !== signature) retry.current = { signature, key: crypto.randomUUID() };
+      const response = await fetch("/api/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...order, requestKey: retry.current.key }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      setReceipt(result);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "No se pudo registrar el pedido. Intenta de nuevo.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   const n = items.reduce((s, i) => s + i.qty, 0);
@@ -78,7 +105,7 @@ export function CartDrawer() {
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-4">
             <ul className="divide-y divide-dashed divide-line">
               {items.map((i) => {
-                const p = productoPorId.get(i.productId);
+                const p = catalog.get(i.productId);
                 if (!p) return null;
                 return (
                   <li key={i.key} className="flex gap-3 py-4">
@@ -88,7 +115,7 @@ export function CartDrawer() {
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between gap-2">
                         <b className="leading-tight">{p.nombre}</b>
-                        <b className="shrink-0">{clp(lineTotal(i))}</b>
+                        <b className="shrink-0">{clp(lineTotal(i, catalog, ops))}</b>
                       </div>
                       {p.tamanos.length > 1 && <p className="text-sm text-muted">{p.tamanos[i.sizeIndex].nombre}</p>}
                       {resumenIngredientes(i.ingredientesPorPizza ?? []).map((pizza, index) => (
@@ -154,18 +181,18 @@ export function CartDrawer() {
                   <label className="text-sm font-bold">
                     Comuna *
                     <select required value={data.comuna} onChange={(e) => updateFulfillment({ comuna: e.target.value })} className={select}>
-                      {site.comunasDespacho.map((c) => (
+                      {ops.comunas.map((c) => (
                         <option key={c}>{c}</option>
                       ))}
                     </select>
                   </label>
                 </>
               )}
-              {!isDel && <p className="rounded-2xl bg-cream p-3 text-sm">Retiras en <b>{site.direccion.calle}, {site.direccion.comuna}</b>. Te avisamos por WhatsApp cuando esté lista.</p>}
+              {!isDel && <p className="rounded-2xl bg-cream p-3 text-sm">Retiras en <b>{ops.calle}, {ops.comuna}</b>. Te avisamos por WhatsApp cuando esté lista.</p>}
               <label className="text-sm font-bold">
                 Medio de pago
                 <select value={data.pago} onChange={(e) => set("pago", e.target.value)} className={select}>
-                  {site.mediosPago.map((m) => (
+                  {ops.pagos.map((m) => (
                     <option key={m}>{m}</option>
                   ))}
                 </select>
@@ -187,12 +214,25 @@ export function CartDrawer() {
                 <span>{clp(subtotal + del.costo)}{del.pendiente && <small className="ml-1 font-sans text-xs text-muted">+ despacho</small>}</span>
               </p>
             </div>
-            <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa px-3 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_5px_0_var(--color-wa-dark)] transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-1 active:shadow-none">
-              <WhatsAppIcon className="size-6 shrink-0" /> Enviar pedido por WhatsApp
-            </button>
-            <p className={clsx("mt-2 text-center text-xs", sent ? "font-bold text-wa-dark" : "text-muted")}>
-              {sent ? "¡Listo! Revisa WhatsApp y presiona enviar 🐷" : "Te confirmamos el pedido y el tiempo de entrega por WhatsApp."}
-            </p>
+            {error && <p role="alert" className="mt-2 text-sm font-bold text-red">{error}</p>}
+            {receipt ? (
+              <div className="mt-3">
+                <p role="status" className="mb-2 text-sm font-bold">Pedido {receipt.code} registrado. Envíalo para que Pigzas lo confirme.</p>
+                <a href={receipt.whatsapp} target="_blank" rel="noopener" className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-wa-dark px-3 py-3 font-extrabold text-white">
+                  <WhatsAppIcon className="size-5" /> Abrir WhatsApp
+                </a>
+                <button type="button" className="mt-2 text-sm font-bold text-brand underline" onClick={() => setReceipt(null)}>Volver al resumen</button>
+              </div>
+            ) : (
+              <>
+                <button disabled={busy} type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wa-dark px-3 py-3 font-extrabold text-white transition hover:brightness-105 disabled:opacity-60">
+                  <WhatsAppIcon className="size-6 shrink-0" /> {busy ? "Registrando…" : checkout ? "Registrar pedido" : "Enviar pedido por WhatsApp"}
+                </button>
+                <p className={clsx("mt-2 text-center text-xs", sent ? "font-bold text-wa-dark" : "text-muted")}>
+                  {sent ? "¡Listo! Revisa WhatsApp y presiona enviar 🐷" : "Te confirmamos el pedido y el tiempo de entrega por WhatsApp."}
+                </p>
+              </>
+            )}
           </div>
         </form>
       )}

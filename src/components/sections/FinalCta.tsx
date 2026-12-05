@@ -4,9 +4,10 @@ import { FotoViva } from "@/components/motion/FotoViva";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { fotoHero } from "@/data/menu";
 import { waLink } from "@/lib/whatsapp";
+import { defaultCopy } from "@/data/storefront-copy";
 
 /** Cierre de la página: la foto viva de la portada a todo el ancho, con el llamado a pedir encima. */
-export function FinalCta() {
+export function FinalCta({ phone, title, description }: { phone: string; title: string; description: string }) {
   return (
     <section className="store-wrap bg-cream pb-20" aria-labelledby="cta-title">
       <div
@@ -23,10 +24,10 @@ export function FinalCta() {
           <div>
             <Image src="/logo.png" alt="" width={180} height={150} className="w-24 drop-shadow-[0_10px_18px_rgb(0_0_0/0.5)] sm:w-28" />
             <h2 id="cta-title" className="mt-5 text-5xl font-black text-balance sm:text-6xl">
-              ¿Se te <span className="text-cheese">antojó</span>?
+              {title === defaultCopy.closingTitle ? <>¿Se te <span className="text-cheese">antojó</span>?</> : title}
             </h2>
             <p className="mt-4 max-w-md text-lg text-pretty text-cream/80">
-              Arma tu pedido en un minuto o escríbenos directo. Salen calentitas del horno a la piedra.
+              {description}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -36,7 +37,7 @@ export function FinalCta() {
                 Armar mi pedido <ArrowRight className="size-5 transition group-hover:translate-x-1" />
               </a>
               <a
-                href={waLink("¡Hola Pigzas! 🐷 Quiero hacer un pedido")}
+                href={waLink("¡Hola Pigzas! 🐷 Quiero hacer un pedido", phone)}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/25 bg-white/5 px-7 py-4 text-lg font-extrabold backdrop-blur transition hover:border-wa hover:bg-wa"

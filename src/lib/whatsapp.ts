@@ -3,36 +3,41 @@ import { productoPorId } from "@/data/menu";
 import type { CartItem, CustomerData } from "@/types/menu";
 import { clp } from "./format";
 import { costoExtras, resumenIngredientes } from "./ingredientes";
+import { defaultStorefront } from "@/data/storefront";
+import type { Operations } from "./storefront-schema";
+import type { Product } from "@/types/menu";
 
-export const waLink = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
+export const waLink = (msg: string, phone: string = site.whatsapp) => `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 
-export const lineTotal = (i: CartItem) => {
-  const precio = productoPorId.get(i.productId)?.tamanos[i.sizeIndex]?.precio;
-  return precio == null ? 0 : (precio + ingredientesExtra(i).costo) * i.qty;
+type Catalog = ReadonlyMap<string, Product>;
+
+export const lineTotal = (i: CartItem, catalog: Catalog = productoPorId, ops = defaultStorefront.operations) => {
+  const precio = catalog.get(i.productId)?.tamanos[i.sizeIndex]?.precio;
+  return precio == null ? 0 : (precio + ingredientesExtra(i, catalog, ops).costo) * i.qty;
 };
 
-export function ingredientesExtra(item: CartItem) {
-  const armable = productoPorId.get(item.productId)?.armable;
-  return costoExtras(armable ? item.ingredientesPorPizza ?? [] : [], armable?.incluidos ?? 0);
+export function ingredientesExtra(item: CartItem, catalog: Catalog = productoPorId, ops = defaultStorefront.operations) {
+  const armable = catalog.get(item.productId)?.armable;
+  return costoExtras(armable ? item.ingredientesPorPizza ?? [] : [], armable?.incluidos ?? 0, ops.precioIngredienteExtra);
 }
 
-export const totalExtrasPendientes = (items: CartItem[]) => items.reduce((total, item) => {
-  const extras = ingredientesExtra(item);
+export const totalExtrasPendientes = (items: CartItem[], catalog: Catalog = productoPorId, ops = defaultStorefront.operations) => items.reduce((total, item) => {
+  const extras = ingredientesExtra(item, catalog, ops);
   return total + (extras.pendiente ? extras.cantidad * item.qty : 0);
 }, 0);
 
-export function deliveryInfo(tipo: CustomerData["tipo"]) {
+export function deliveryInfo(tipo: CustomerData["tipo"], ops: Operations = defaultStorefront.operations) {
   if (tipo !== "delivery") return { costo: 0, label: "", pendiente: false };
-  if (site.costoDelivery == null) return { costo: 0, label: "Por confirmar", pendiente: true };
-  return { costo: site.costoDelivery, label: site.costoDelivery ? clp(site.costoDelivery) : "Gratis", pendiente: false };
+  if (ops.costoDelivery == null) return { costo: 0, label: "Por confirmar", pendiente: true };
+  return { costo: ops.costoDelivery, label: ops.costoDelivery ? clp(ops.costoDelivery) : "Gratis", pendiente: false };
 }
 
-export function buildOrderMessage(items: CartItem[], data: CustomerData) {
-  const subtotal = items.reduce((s, i) => s + lineTotal(i), 0);
-  const del = deliveryInfo(data.tipo);
-  const pendientes = totalExtrasPendientes(items);
+export function buildOrderMessage(items: CartItem[], data: CustomerData, catalog: Catalog = productoPorId, ops = defaultStorefront.operations, code?: string) {
+  const subtotal = items.reduce((s, i) => s + lineTotal(i, catalog, ops), 0);
+  const del = deliveryInfo(data.tipo, ops);
+  const pendientes = totalExtrasPendientes(items, catalog, ops);
   const lines = items.flatMap((i) => {
-    const p = productoPorId.get(i.productId);
+    const p = catalog.get(i.productId);
     if (!p) return [];
     const size = p.tamanos.length > 1 ? ` (${p.tamanos[i.sizeIndex].nombre})` : "";
     const detalle = [
@@ -40,11 +45,11 @@ export function buildOrderMessage(items: CartItem[], data: CustomerData) {
       ...resumenIngredientes(i.ingredientesPorPizza ?? []),
       i.note ? `Comentario: ${i.note}` : "",
     ].filter(Boolean).map((linea) => `   ${linea}`);
-    return [`• ${i.qty}x ${p.nombre}${size} — ${clp(lineTotal(i))}`, ...detalle];
+    return [`• ${i.qty}x ${p.nombre}${size} — ${clp(lineTotal(i, catalog, ops))}`, ...detalle];
   });
   const isDel = data.tipo === "delivery";
   return [
-    `🐷 *Nuevo pedido web Pigzas*`,
+    `🐷 *Nuevo pedido web Pigzas${code ? ` · ${code}` : ""}*`,
     ``,
     ...lines,
     ``,
@@ -55,7 +60,7 @@ export function buildOrderMessage(items: CartItem[], data: CustomerData) {
     ``,
     `👤 ${data.nombre}`,
     `📞 ${data.telefono}`,
-    isDel ? `🛵 Despacho a: ${data.direccion}, ${data.comuna}` : `🏪 Retiro en local (${site.direccion.calle})`,
+    isDel ? `🛵 Despacho a: ${data.direccion}, ${data.comuna}` : `🏪 Retiro en local (${ops.calle})`,
     `💳 Pago: ${data.pago}`,
     data.comentario ? `📝 ${data.comentario}` : null,
   ]

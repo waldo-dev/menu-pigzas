@@ -4,10 +4,10 @@ import { useState } from "react";
 import clsx from "clsx";
 import { Bike, Store } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
-import { site } from "@/config/site";
 
 export function DeliveryForm({ onDone }: { onDone: () => void }) {
-  const { fulfillment, saveFulfillment } = useStore();
+  const { fulfillment, saveFulfillment, storefront } = useStore();
+  const ops = storefront.operations;
   const [draft, setDraft] = useState(fulfillment);
   const field = "mt-2 min-h-12 w-full rounded-xl border border-line bg-white px-3 font-normal focus-visible:outline-brand";
 
@@ -52,14 +52,14 @@ export function DeliveryForm({ onDone }: { onDone: () => void }) {
           <label className="text-sm font-extrabold">
             Comuna
             <select className={`${field} select-chevron`} value={draft.comuna} onChange={(event) => setDraft({ ...draft, comuna: event.target.value })}>
-              {site.comunasDespacho.map((comuna) => <option key={comuna}>{comuna}</option>)}
+              {ops.comunas.map((comuna) => <option key={comuna}>{comuna}</option>)}
             </select>
           </label>
           <p className="text-sm text-muted">Confirmamos cobertura y costo por WhatsApp.</p>
         </div>
       ) : (
         <p className="mt-5 rounded-xl bg-cream p-3 text-sm">
-          Retira tu pedido en <b>{site.direccion.calle}, {site.direccion.comuna}</b>.
+          Retira tu pedido en <b>{ops.calle}, {ops.comuna}</b>.
         </p>
       )}
       <button type="submit" className="mt-5 min-h-12 w-full rounded-xl bg-brand px-4 font-extrabold text-white hover:bg-brand-dark">

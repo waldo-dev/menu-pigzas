@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
-import { CARTA, productosDisponibles, productoPorId } from "@/data/menu";
+import { CARTA } from "@/data/menu";
 import { norm } from "@/lib/format";
 import { useStore } from "@/components/store/StoreProvider";
 import { ProductCard } from "./ProductCard";
@@ -10,18 +10,12 @@ import { BuildYourOwn } from "./BuildYourOwn";
 import { ProductBuilder } from "./ProductSheet";
 
 const VISIBLE_COMBOS = 3;
-const GROUPS = CARTA.map((category) => ({
-  ...category,
-  products: productosDisponibles.filter((product) =>
-    product.categoria === category.id || (category.id === "favoritas" && product.categoria === "veggie")),
-}));
-
 export function MenuSection() {
-  const { productId, closeProduct } = useStore();
+  const { productId, closeProduct, storefront, catalog } = useStore();
   const [query, setQuery] = useState("");
   const [showCombos, setShowCombos] = useState(false);
   const search = norm(query.trim());
-  const active = productId ? productoPorId.get(productId) : undefined;
+  const active = productId ? catalog.get(productId) : undefined;
 
   useEffect(() => {
     const resetQuery = () => {
@@ -31,16 +25,16 @@ export function MenuSection() {
     return () => window.removeEventListener("hashchange", resetQuery);
   }, []);
 
-  const groups = GROUPS.map((group) => ({
-    ...group,
-    results: search
-      ? group.products.filter((product) => norm(`${product.nombre} ${product.descripcion}`).includes(search))
-      : group.products,
-  }));
+  const groups = CARTA.map((group) => {
+    const products = storefront.products.filter((product) =>
+      product.categoria === group.id || (group.id === "favoritas" && product.categoria === "veggie"));
+    const results = search ? products.filter((product) => norm(`${product.nombre} ${product.descripcion}`).includes(search)) : products;
+    return { ...group, products, results };
+  });
 
-  function closeBuilder(id: string) {
+  function closeBuilder(id: string, anchor: string) {
     closeProduct();
-    const target = document.getElementById(`producto-${id}`) ?? document.getElementById(active?.categoria ?? "");
+    const target = document.getElementById(`producto-${id}`) ?? document.getElementById(anchor);
     target?.focus();
   }
 
@@ -48,7 +42,8 @@ export function MenuSection() {
     <div id="menu" className="site-anchor store-wrap pt-4 pb-16 sm:pt-6">
       {groups.map((group, index) => {
         const isCombo = group.id === "combos";
-        const expandedProduct = active?.armable && active.categoria === group.id && group.id !== "arma" ? active : null;
+        const custom = group.id === "arma" && group.products.length === 1 && group.products[0].armable;
+        const expandedProduct = active?.armable && !custom && (active.categoria === group.id || (group.id === "favoritas" && active.categoria === "veggie")) ? active : null;
         const isEmpty = group.results.length === 0 && !expandedProduct;
         const items = isCombo && !showCombos && !search ? group.results.slice(0, VISIBLE_COMBOS) : group.results;
         return (
@@ -62,8 +57,8 @@ export function MenuSection() {
             {(!isEmpty || index === 0) && (
               <div className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-5">
                 <div>
-                  <h2 id={`titulo-${group.anchor}`} className="text-3xl font-extrabold text-grape min-[380px]:text-4xl sm:text-[3.3rem]">{group.nombre}</h2>
-                  {group.descripcion && <p className="mt-1 text-sm text-muted sm:text-base">{group.descripcion}</p>}
+                  <h2 id={`titulo-${group.anchor}`} className="text-3xl font-extrabold text-grape min-[380px]:text-4xl sm:text-[3.3rem]">{group.id === "arma" ? storefront.copy.buildTitle : group.nombre}</h2>
+                  {group.id === "arma" ? <p className="mt-1 text-sm text-muted sm:text-base">{storefront.copy.buildDescription}</p> : group.descripcion && <p className="mt-1 text-sm text-muted sm:text-base">{group.descripcion}</p>}
                 </div>
                 {index === 0 && (
                   <label className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-line bg-white px-3 focus-within:border-brand sm:w-64">
@@ -83,10 +78,10 @@ export function MenuSection() {
             )}
             {expandedProduct && (
               <div className="mb-5">
-                <ProductBuilder key={expandedProduct.id} product={expandedProduct} id={`armador-${group.anchor}`} onDone={() => closeBuilder(expandedProduct.id)} />
+                <ProductBuilder key={expandedProduct.id} product={expandedProduct} id={`armador-${group.anchor}`} onDone={() => closeBuilder(expandedProduct.id, group.anchor)} />
               </div>
             )}
-            {group.id === "arma" && items.length === 1 ? (
+            {custom && items.length === 1 ? (
               <BuildYourOwn product={items[0]} />
             ) : items.length > 0 && (
               <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
