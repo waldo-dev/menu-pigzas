@@ -12,7 +12,7 @@ import { Ticker } from "@/components/sections/Ticker";
 const NAV_ORDER = ["combos", "promos", "acompanamientos", "arma", "favoritas", "bebidas"];
 const NAV_ITEMS = NAV_ORDER.flatMap((id) => CARTA.filter((item) => item.id === id));
 
-export function Header() {
+export function Header({ linkToHome = false }: { linkToHome?: boolean }) {
   const { count, setCartOpen, fulfillment } = useStore();
   const [deliveryOpen, setDeliveryOpen] = useState(false);
   const needsAddress = fulfillment.tipo === "delivery" && !fulfillment.direccion;
@@ -23,15 +23,15 @@ export function Header() {
 
   return (
     <>
-      <Ticker />
+      {!linkToHome && <Ticker />}
       <header className="sticky top-0 z-40 border-b border-line bg-white text-ink">
         <div className="store-wrap flex flex-wrap items-center gap-x-2 lg:flex-nowrap lg:gap-4">
-          <a href="#inicio" aria-label="Pigzas, inicio" className="flex h-16 shrink-0 items-center lg:h-[76px]">
+          <a href={linkToHome ? "/" : "#inicio"} aria-label="Pigzas, inicio" className="flex h-16 shrink-0 items-center lg:h-[76px]">
             <Image src="/logo.png" alt="Pigzas Pizzería" width={72} height={60} loading="eager" className="h-12 w-auto lg:h-14" />
           </a>
           <nav aria-label="Carta" className="store-header-nav scrollbar-none order-last flex min-w-0 gap-1 overflow-x-auto border-t border-line lg:order-none lg:border-0">
             {NAV_ITEMS.map((item) => (
-              <a key={item.id} href={`#${item.anchor}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2.5 text-sm font-extrabold whitespace-nowrap text-grape hover:bg-brand-soft hover:text-brand-dark focus-visible:-outline-offset-3 lg:px-2">
+              <a key={item.id} href={`${linkToHome ? "/" : ""}#${item.anchor}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2.5 text-sm font-extrabold whitespace-nowrap text-grape hover:bg-brand-soft hover:text-brand-dark focus-visible:-outline-offset-3 lg:px-2">
                 {item.id === "promos" ? "Promos" : item.nombre}
               </a>
             ))}
